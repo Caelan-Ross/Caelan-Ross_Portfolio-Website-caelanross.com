@@ -203,6 +203,16 @@ const Projects = () => {
         }}
       >
         <Project
+          title="Job Application Status AI Classifier"
+          link="https://github.com/Caelan-Ross/job-application-status-ai"
+          projectDate="July 2026 – Present"
+          subtitle="Personal Project"
+          overview="Local-first automation that monitors an email inbox, classifies job-application messages with a locally-run LLM, and keeps a Google Sheet in sync with each application's status (applied, interview, offer, rejected) - no cloud AI dependencies."
+          techStack="n8n, llama.cpp / Ollama, Qwen3-4B, Docker Compose, IMAP, Google Sheets API, JSON Schema"
+          techOverview="An n8n pipeline runs IMAP inbox → keyword filter → local LLM classify → parse → Google Sheet upsert. Classification requests hit an OpenAI-compatible endpoint (localhost:8082/v1/chat/completions) served by a quantized Qwen3-4B-Instruct model (Q8_0, ~4GB), using JSON-schema structured output for consistent parsing. The model server can run on a separate LAN machine, keeping the whole flow self-hosted."
+        />
+
+        <Project
           title="Self-Hosted Homelab Infrastructure"
           link="https://github.com/Caelan-Ross/gcal-embed"
           projectDate="August 2025 – Present"
