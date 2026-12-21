@@ -10,9 +10,9 @@ interface PolicySection {
 
 const POLICY_SECTIONS: readonly PolicySection[] = [
   {
-    id: "no-tracking",
-    title: "No cookies or tracking",
-    body: "This site does not set cookies, use local browser storage, or run analytics or advertising scripts. Browsing pages here does not build a profile or follow you across the web.",
+    id: "analytics-and-cookies",
+    title: "Cookieless analytics",
+    body: "This site uses Cloudflare Web Analytics to measure aggregated page views and performance without setting cookies, using local browser storage, or fingerprinting your browser. No advertising scripts run here, and browsing this site does not build a profile or follow you across the web.",
   },
   {
     id: "contact-form",
@@ -35,7 +35,7 @@ export default function PrivacyPage() {
   usePageTitle("Privacy", {
     path: "/privacy",
     description:
-      "How caelanross.netlify.app handles contact form submissions, hosting logs, and visitor privacy.",
+      "How caelanross.netlify.app handles cookieless analytics, contact form submissions, hosting logs, and visitor privacy.",
   });
 
   return (

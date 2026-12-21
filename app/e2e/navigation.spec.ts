@@ -124,6 +124,9 @@ test.describe("site navigation and pages", () => {
       ],
     });
 
+    await expect(page.locator('meta[name="google-site-verification"]')).toHaveCount(0);
+    await expect(page.locator('script[src*="cloudflareinsights.com"]')).toHaveCount(0);
+
     const footer = page.getByRole("contentinfo");
     await expect(footer.getByRole("link", { name: /caelan\.ross@gmail\.com/i })).toHaveAttribute(
       "href",
@@ -226,6 +229,10 @@ test.describe("site navigation and pages", () => {
     await expect(page).toHaveURL(/\/privacy$/);
     await expect(page).toHaveTitle("Privacy | Caelan Ross");
     await expect(page.getByRole("heading", { level: 1, name: /privacy policy/i })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { level: 2, name: /cookieless analytics/i }),
+    ).toBeVisible();
+    await expect(page.getByText(/Cloudflare Web Analytics/i)).toBeVisible();
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       "href",
       "https://caelanross.netlify.app/privacy",

@@ -79,6 +79,17 @@ VITE_EMAILJS_PUBLIC_KEY=DwHZcS0TXC7xPA8xH
 
 These values are public client identifiers, not secrets. The template parameter names (`name`, `email`, `subject`, `message`) match the existing EmailJS template.
 
+### Search verification and analytics
+
+Google Search Console verification and Cloudflare Web Analytics are opt-in via Vite environment variables (set in Netlify under **Site configuration -> Environment variables**, ideally scoped to **Production**):
+
+```dotenv
+VITE_GOOGLE_SITE_VERIFICATION=your-html-tag-content-value
+VITE_CLOUDFLARE_WEB_ANALYTICS_TOKEN=your-cloudflare-beacon-token
+```
+
+When unset, both tags are omitted cleanly from `index.html`. The Cloudflare Web Analytics beacon is only injected during production builds (`vite build`), never in `vite dev`.
+
 ## Deployment
 
 Netlify serves the SPA:
