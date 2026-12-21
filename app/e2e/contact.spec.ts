@@ -37,10 +37,10 @@ test.describe("Contact page", () => {
       "href",
       "mailto:caelan.ross@gmail.com",
     );
-    await expect(contactInfo.getByRole("link", { name: "+1 (780) 554-8861" })).toHaveAttribute(
-      "href",
-      "tel:+17805548861",
-    );
+    await expect(
+      contactInfo.getByRole("link", { name: /linkedin\.com\/in\/caelan-ross/i }),
+    ).toHaveAttribute("href", "https://www.linkedin.com/in/caelan-ross");
+    await expect(contactInfo.locator('a[href^="tel:"]')).toHaveCount(0);
     await expect(
       contactInfo.getByRole("link", { name: /github\.com\/Caelan-Ross/i }),
     ).toHaveAttribute("href", "https://github.com/Caelan-Ross");

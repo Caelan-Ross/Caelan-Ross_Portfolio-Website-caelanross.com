@@ -3,7 +3,11 @@ import { usePageTitle } from "../lib/usePageTitle";
 import "./skills.css";
 
 export default function SkillsPage() {
-  usePageTitle("Skills");
+  usePageTitle("Skills", {
+    path: "/skills",
+    description:
+      "Frontend, backend, database, infrastructure, and delivery skills used by Caelan Ross with explicit years of hands-on experience.",
+  });
 
   return (
     <div className="page">

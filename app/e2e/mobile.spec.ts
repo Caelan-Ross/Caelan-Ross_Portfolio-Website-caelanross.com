@@ -232,7 +232,7 @@ test.describe("Mobile experience", () => {
     }
   });
 
-  for (const path of ["/", "/projects", "/skills", "/contact", "/not-a-real-page"]) {
+  for (const path of ["/", "/projects", "/skills", "/contact", "/privacy", "/not-a-real-page"]) {
     test(`${path} fits the mobile viewport without horizontal overflow`, async ({ page }) => {
       await page.goto(path);
       await waitForFonts(page);

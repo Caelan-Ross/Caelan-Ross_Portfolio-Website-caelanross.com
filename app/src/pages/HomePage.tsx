@@ -9,7 +9,7 @@ import { usePageTitle } from "../lib/usePageTitle";
 import "./home.css";
 
 export default function HomePage() {
-  usePageTitle();
+  usePageTitle(undefined, { path: "/" });
 
   return (
     <>

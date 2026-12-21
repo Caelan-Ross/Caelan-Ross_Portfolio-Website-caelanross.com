@@ -15,5 +15,10 @@ describe("NotFoundPage", () => {
     expect(screen.getByText(/doesn't exist or has been moved/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /return home/i })).toHaveAttribute("href", "/");
     expect(document.title).toBe("Page not found | Caelan Ross");
+    expect(document.head.querySelector('meta[name="robots"]')).toHaveAttribute(
+      "content",
+      "noindex",
+    );
+    expect(document.head.querySelector('link[rel="canonical"]')).toBeNull();
   });
 });

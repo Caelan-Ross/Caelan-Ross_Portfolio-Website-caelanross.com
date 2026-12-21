@@ -15,7 +15,11 @@ const FILTERS: ReadonlyArray<{ value: ProjectFilter; label: string }> = [
 ];
 
 export default function ProjectsPage() {
-  usePageTitle("Projects");
+  usePageTitle("Projects", {
+    path: "/projects",
+    description:
+      "Professional products, legacy modernizations, and personal self-hosted software projects built by Caelan Ross.",
+  });
   const [filter, setFilter] = useState<ProjectFilter>("all");
 
   const counts = useMemo(

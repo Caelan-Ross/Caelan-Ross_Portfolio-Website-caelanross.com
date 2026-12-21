@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { SITE } from "../data/site";
 import "./site-footer.css";
 
@@ -29,6 +30,12 @@ export default function SiteFooter() {
               </a>
             </li>
             <li>
+              <a href={SITE.linkedin} target="_blank" rel="noreferrer">
+                LinkedIn <span aria-hidden="true">↗</span>
+                <span className="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            </li>
+            <li>
               <a href={SITE.resumeUrl} target="_blank" rel="noreferrer">
                 Résumé <span aria-hidden="true">↗</span>
                 <span className="visually-hidden"> (opens in a new tab)</span>
@@ -39,6 +46,9 @@ export default function SiteFooter() {
                 Source <span aria-hidden="true">↗</span>
                 <span className="visually-hidden"> (opens in a new tab)</span>
               </a>
+            </li>
+            <li>
+              <Link to="/privacy">Privacy</Link>
             </li>
           </ul>
         </div>

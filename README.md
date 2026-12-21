@@ -93,6 +93,7 @@ Netlify serves the SPA:
 - Website: https://caelanross.netlify.app
 - Email: caelan.ross@gmail.com
 - GitHub: https://github.com/Caelan-Ross
+- LinkedIn: https://www.linkedin.com/in/caelan-ross
 
 ---
 

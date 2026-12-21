@@ -1,4 +1,5 @@
 import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { Link } from "react-router-dom";
 import { SITE } from "../data/site";
 import { sendContactEmail } from "../lib/email";
 import {
@@ -19,13 +20,17 @@ const EMPTY_VALUES: ContactValues = {
 
 const FIELD_ORDER: readonly ContactField[] = ["name", "email", "subject", "message"];
 
-type Status = "idle" | "sending" | "success" | "error";
+export const SUBMIT_COOLDOWN_MS = 30_000;
+
+type Status = "idle" | "sending" | "success" | "error" | "cooldown";
 
 export default function ContactForm() {
   const [values, setValues] = useState<ContactValues>(EMPTY_VALUES);
+  const [honeypot, setHoneypot] = useState("");
   const [errors, setErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState<Status>("idle");
 
+  const lastSentAtRef = useRef<number | null>(null);
   const nameRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
   const subjectRef = useRef<HTMLInputElement>(null);
@@ -42,7 +47,7 @@ export default function ContactForm() {
         delete next[field];
         return next;
       });
-      if (status === "success" || status === "error") {
+      if (status === "success" || status === "error" || status === "cooldown") {
         setStatus("idle");
       }
     };
@@ -50,6 +55,16 @@ export default function ContactForm() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (status === "sending") return;
+
+    // Silent honeypot trap: automated bots that fill hidden fields get a fake success
+    // response without triggering an EmailJS request.
+    if (honeypot.trim().length > 0) {
+      setValues(EMPTY_VALUES);
+      setHoneypot("");
+      setErrors({});
+      setStatus("success");
+      return;
+    }
 
     const nextErrors = validateContact(values);
     setErrors(nextErrors);
@@ -66,6 +81,14 @@ export default function ContactForm() {
       return;
     }
 
+    if (
+      lastSentAtRef.current !== null &&
+      Date.now() - lastSentAtRef.current < SUBMIT_COOLDOWN_MS
+    ) {
+      setStatus("cooldown");
+      return;
+    }
+
     setStatus("sending");
     try {
       await sendContactEmail({
@@ -74,6 +97,7 @@ export default function ContactForm() {
         subject: values.subject.trim(),
         message: values.message.trim(),
       });
+      lastSentAtRef.current = Date.now();
       setValues(EMPTY_VALUES);
       setErrors({});
       setStatus("success");
@@ -97,6 +121,25 @@ export default function ContactForm() {
           <a href={`mailto:${SITE.email}`}>email me directly</a>.
         </p>
       )}
+      {status === "cooldown" && (
+        <p className="contact-form__status contact-form__status--error" role="alert">
+          Please wait a moment before sending another message, or{" "}
+          <a href={`mailto:${SITE.email}`}>email me directly</a>.
+        </p>
+      )}
+
+      <div className="contact-form__hp" aria-hidden="true">
+        <label htmlFor="contact-website">Website</label>
+        <input
+          id="contact-website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={honeypot}
+          onChange={(event) => setHoneypot(event.target.value)}
+        />
+      </div>
 
       <div className="field">
         <label className="field__label" htmlFor="contact-name">
@@ -209,6 +252,11 @@ export default function ContactForm() {
           </span>
         )}
       </button>
+
+      <p className="contact-form__disclosure">
+        Messages are delivered through EmailJS and used only to reply to you. See the{" "}
+        <Link to="/privacy">privacy policy</Link>.
+      </p>
     </form>
   );
 }

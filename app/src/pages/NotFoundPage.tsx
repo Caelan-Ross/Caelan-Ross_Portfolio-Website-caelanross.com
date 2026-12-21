@@ -3,7 +3,10 @@ import { usePageTitle } from "../lib/usePageTitle";
 import "./not-found.css";
 
 export default function NotFoundPage() {
-  usePageTitle("Page not found");
+  usePageTitle("Page not found", {
+    noindex: true,
+    description: "The requested page could not be found on caelanross.netlify.app.",
+  });
 
   return (
     <section className="not-found container" aria-labelledby="not-found-title">

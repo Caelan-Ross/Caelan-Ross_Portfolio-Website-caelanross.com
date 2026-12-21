@@ -1,0 +1,45 @@
+.error-fallback {
+  min-height: 100vh;
+  padding-block: clamp(72px, 12vw, 140px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 18px;
+}
+
+.error-fallback__title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 5.25rem);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+}
+
+.error-fallback__title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.error-fallback__copy {
+  max-width: 52ch;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.error-fallback__copy a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.error-fallback__copy a:hover {
+  color: var(--accent);
+}
+
+.error-fallback__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
