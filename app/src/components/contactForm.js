@@ -189,7 +189,7 @@ const ContactForm = () => {
           Get in touch
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={{ mb: 3, fontSize: "0.82rem" }}>
-          Open to opportunities and conversations.
+          Always happy to connect and chat.
         </Typography>
 
         <Box sx={{ display: "flex", flexDirection: "column", gap: 2.5 }}>
