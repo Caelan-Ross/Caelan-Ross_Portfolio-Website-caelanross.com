@@ -33,12 +33,24 @@ export default function SiteHeader() {
       }
     };
 
+    const mediaQuery =
+      typeof window.matchMedia === "function"
+        ? window.matchMedia("(min-width: 861px)")
+        : null;
+    const handleViewportChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        setMenuPath(null);
+      }
+    };
+
     document.addEventListener("keydown", handleKeyDown);
+    mediaQuery?.addEventListener("change", handleViewportChange);
     document.body.classList.add("menu-open");
     firstLinkRef.current?.focus();
 
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
+      mediaQuery?.removeEventListener("change", handleViewportChange);
       document.body.classList.remove("menu-open");
     };
   }, [open]);
@@ -46,7 +58,12 @@ export default function SiteHeader() {
   return (
     <header className="site-header">
       <div className="container site-header__inner">
-        <Link to="/" className="site-header__brand" aria-label={`${SITE.name} — home`}>
+        <Link
+          to="/"
+          className="site-header__brand"
+          aria-label={`${SITE.name}, home`}
+          onClick={closeMenu}
+        >
           <span className="site-header__mark" aria-hidden="true" />
           <span>{SITE.name}</span>
         </Link>

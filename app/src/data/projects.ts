@@ -27,7 +27,7 @@ export const PROJECTS: readonly Project[] = [
     status: "Public",
     link: "https://github.com/Caelan-Ross/job-application-status-ai",
     overview:
-      "Local-first automation that monitors an email inbox, classifies job-application messages with a locally-run LLM, and keeps a Google Sheet in sync with each application's status (applied, interview, offer, rejected) — with no cloud AI dependencies.",
+      "Local-first automation that monitors an email inbox, classifies job-application messages with a locally run LLM, and keeps a Google Sheet in sync with each application's status (applied, interview, offer, rejected) with no cloud AI dependencies.",
     tech: [
       "n8n",
       "llama.cpp / Ollama",
@@ -83,10 +83,10 @@ export const PROJECTS: readonly Project[] = [
     date: "May – July 2025",
     status: "Internal",
     overview:
-      "Compliance-driven project combining two existing sub-products into a new PASP to meet insurance regulator requirements for Alberta sales, requiring significantly more complex business logic than the two sub-products individually.",
+      "Compliance-driven project combining two existing sub-products into a unified plan to meet Alberta insurance regulator requirements, requiring significantly more complex business logic than either sub-product individually.",
     tech: ["TypeScript", "Next.js", "ESLint", "SQL", "JavaScript", "Perl", "VS Code"],
     details:
-      "The front end uses the standard entry form to collect dealer and customer information, processed by a complex set of business rules to determine PASP eligibility. Data is passed to the backend for processing into the database for later use in remittances.",
+      "The frontend uses the standard entry form to collect dealer and customer information, then evaluates a complex set of business rules to determine eligibility. Validated records are sent to the backend and stored in the database for remittance processing.",
   },
   {
     id: "protection-product-cost-sheets",
@@ -104,13 +104,13 @@ export const PROJECTS: readonly Project[] = [
   {
     id: "capstone-project",
     title: "Capstone Project",
-    subtitle: "University of Alberta — Full-Stack Web Development",
+    subtitle: "University of Alberta, Full-Stack Web Development",
     category: "personal",
     date: "July – August 2023",
     status: "Public",
     link: "https://github.com/Caelan-Ross/FSWD-Capstone-Project",
     overview:
-      "Group project for local business 'The Battery Doctor', a full invoice and customer management system built as the final capstone for the Full-Stack Web Development program.",
+      'Group project for local business "The Battery Doctor", a full invoice and customer management system built as the final capstone for the Full-Stack Web Development program.',
     tech: ["C#", "ASP.NET Core", "Next.js", "MariaDB", "Entity Framework", "Axios", "MUI"],
     details:
       "Users can create and manage customers, inventory, and invoices. Each operation triggers CRUD calls to the C# API connected to MariaDB. The invoice system uses unique serials to link customers to hardware, and supports warranty tracking and data exports.",

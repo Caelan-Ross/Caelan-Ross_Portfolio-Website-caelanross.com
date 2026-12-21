@@ -27,7 +27,7 @@ test.describe("Contact page", () => {
   });
 
   test("shows contact details and an enabled empty form", async ({ page }) => {
-    await expect(page).toHaveTitle("Contact — Caelan Ross");
+    await expect(page).toHaveTitle("Contact | Caelan Ross");
     await expect(
       page.getByRole("heading", { level: 1, name: /let's talk/i }),
     ).toBeVisible();

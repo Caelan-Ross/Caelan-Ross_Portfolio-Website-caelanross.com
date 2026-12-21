@@ -15,7 +15,7 @@ test.describe("Skills page", () => {
   test("shows all eight categories with explicit year values", async ({ page }) => {
     await page.goto("/skills");
 
-    await expect(page).toHaveTitle("Skills — Caelan Ross");
+    await expect(page).toHaveTitle("Skills | Caelan Ross");
     await expect(
       page.getByRole("heading", { level: 1, name: /skills & tools/i }),
     ).toBeVisible();

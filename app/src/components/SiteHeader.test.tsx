@@ -87,4 +87,17 @@ describe("SiteHeader", () => {
       "page",
     );
   });
+
+  it("closes the mobile menu when clicking the brand link on the home route", async () => {
+    const user = userEvent.setup();
+    renderHeader("/");
+
+    await user.click(getMenuToggle());
+    expect(screen.getByRole("navigation", { name: "Mobile" })).toBeInTheDocument();
+
+    await user.click(screen.getByRole("link", { name: /caelan ross, home/i }));
+
+    expect(screen.queryByRole("navigation", { name: "Mobile" })).not.toBeInTheDocument();
+    expect(document.body).not.toHaveClass("menu-open");
+  });
 });

@@ -14,6 +14,6 @@ describe("NotFoundPage", () => {
     expect(screen.getByRole("heading", { level: 1, name: /page not found/i })).toBeInTheDocument();
     expect(screen.getByText(/doesn't exist or has been moved/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /return home/i })).toHaveAttribute("href", "/");
-    expect(document.title).toBe("Page not found — Caelan Ross");
+    expect(document.title).toBe("Page not found | Caelan Ross");
   });
 });

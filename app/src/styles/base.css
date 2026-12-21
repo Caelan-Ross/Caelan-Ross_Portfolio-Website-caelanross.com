@@ -106,10 +106,15 @@ ol {
 
 .site-main {
   flex: 1 0 auto;
+  scroll-margin-top: var(--header-h);
 }
 
 .site-main:focus {
   outline: none;
+}
+
+.section[id] {
+  scroll-margin-top: var(--header-h);
 }
 
 /* ── Accessibility helpers ─────────────────────────────────────────── */

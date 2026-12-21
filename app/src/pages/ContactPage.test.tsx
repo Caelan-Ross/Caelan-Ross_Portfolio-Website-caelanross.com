@@ -44,7 +44,7 @@ describe("ContactPage", () => {
       "https://github.com/Caelan-Ross",
     );
     expect(screen.getByRole("button", { name: /send message/i })).toBeEnabled();
-    expect(document.title).toBe("Contact — Caelan Ross");
+    expect(document.title).toBe("Contact | Caelan Ross");
   });
 
   it("validates empty fields, marks them invalid, and focuses the first error", async () => {
@@ -142,6 +142,10 @@ describe("ContactPage", () => {
 
     const alert = await screen.findByRole("alert");
     expect(alert).toHaveTextContent(/something went wrong/i);
+    expect(screen.getByRole("link", { name: /email me directly/i })).toHaveAttribute(
+      "href",
+      "mailto:caelan.ross@gmail.com",
+    );
     expect(screen.getByLabelText("Name")).toHaveValue("  Ada Lovelace  ");
     expect(screen.getByRole("button", { name: /send message/i })).toBeEnabled();
     expect(screen.queryByRole("status")).not.toBeInTheDocument();

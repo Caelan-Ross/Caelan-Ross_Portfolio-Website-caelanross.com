@@ -33,7 +33,7 @@ test.describe("Projects page", () => {
   });
 
   test("lists all seven projects in order with the All filter pressed", async ({ page }) => {
-    await expect(page).toHaveTitle("Projects — Caelan Ross");
+    await expect(page).toHaveTitle("Projects | Caelan Ross");
     await expect(
       page.getByRole("heading", { level: 1, name: /selected work/i }),
     ).toBeVisible();

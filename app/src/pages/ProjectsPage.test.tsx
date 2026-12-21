@@ -26,7 +26,7 @@ describe("ProjectsPage", () => {
       "true",
     );
     expect(screen.getByRole("status")).toHaveTextContent("Showing 7 of 7 projects");
-    expect(document.title).toBe("Projects — Caelan Ross");
+    expect(document.title).toBe("Projects | Caelan Ross");
   });
 
   it("filters to professional projects", async () => {

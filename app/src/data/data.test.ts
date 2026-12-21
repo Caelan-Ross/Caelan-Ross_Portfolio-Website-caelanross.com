@@ -128,4 +128,34 @@ describe("site data", () => {
     });
     expect(DOSSIER[3]).toEqual({ label: "Based in", value: "Richmond, BC" });
   });
+
+  it("contains no em dashes or semicolons in display copy", () => {
+    const copyStrings: string[] = [
+      SITE.name,
+      SITE.role,
+      SITE.company,
+      SITE.location,
+      SITE.education,
+      SITE.yearsExperience,
+      SITE.lede,
+      ...SITE.about,
+      ...DOSSIER.flatMap((row) => [row.label, row.value]),
+      ...EXPERIENCE.flatMap((entry) => [entry.company, entry.role, entry.dates, entry.summary]),
+      ...PROJECTS.flatMap((project) => [
+        project.title,
+        project.subtitle,
+        project.date,
+        project.overview,
+        project.details ?? "",
+        ...project.tech,
+      ]),
+      ...SKILL_CATEGORIES.flatMap((cat) => [cat.label, ...cat.skills.map((s) => s.name)]),
+      ...CORE_SKILLS.flatMap((skill) => [skill.label, skill.detail]),
+    ];
+
+    for (const text of copyStrings) {
+      expect(text, `Found em dash in: "${text}"`).not.toContain("\u2014");
+      expect(text, `Found semicolon in: "${text}"`).not.toContain(";");
+    }
+  });
 });

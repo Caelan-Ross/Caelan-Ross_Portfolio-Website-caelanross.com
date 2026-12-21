@@ -1,4 +1,5 @@
 import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { SITE } from "../data/site";
 import { sendContactEmail } from "../lib/email";
 import {
   CONTACT_LIMITS,
@@ -87,13 +88,13 @@ export default function ContactForm() {
     <form className="contact-form" onSubmit={handleSubmit} noValidate aria-busy={sending}>
       {status === "success" && (
         <p className="contact-form__status contact-form__status--success" role="status">
-          Message sent — thank you. I'll get back to you soon.
+          Message sent. Thank you, I'll get back to you soon.
         </p>
       )}
       {status === "error" && (
         <p className="contact-form__status contact-form__status--error" role="alert">
-          Something went wrong while sending your message. Please try again, or email me
-          directly.
+          Something went wrong while sending your message. Please try again, or{" "}
+          <a href={`mailto:${SITE.email}`}>email me directly</a>.
         </p>
       )}
 
@@ -106,6 +107,7 @@ export default function ContactForm() {
           id="contact-name"
           name="name"
           type="text"
+          required
           autoComplete="name"
           maxLength={CONTACT_LIMITS.name}
           className={errors.name ? "field__input is-invalid" : "field__input"}
@@ -130,6 +132,7 @@ export default function ContactForm() {
           id="contact-email"
           name="email"
           type="email"
+          required
           inputMode="email"
           autoComplete="email"
           maxLength={CONTACT_LIMITS.email}
@@ -155,6 +158,7 @@ export default function ContactForm() {
           id="contact-subject"
           name="subject"
           type="text"
+          required
           maxLength={CONTACT_LIMITS.subject}
           className={errors.subject ? "field__input is-invalid" : "field__input"}
           aria-invalid={errors.subject ? true : undefined}
@@ -178,6 +182,7 @@ export default function ContactForm() {
           id="contact-message"
           name="message"
           rows={6}
+          required
           maxLength={CONTACT_LIMITS.message}
           className={errors.message ? "field__input is-invalid" : "field__input"}
           aria-invalid={errors.message ? true : undefined}

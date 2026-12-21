@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import ProjectCard from "../components/ProjectCard";
 import SectionHeading from "../components/SectionHeading";
 import { EXPERIENCE } from "../data/experience";
-import { FEATURED_PROJECTS } from "../data/projects";
+import { FEATURED_PROJECTS, PROJECTS } from "../data/projects";
 import { CORE_SKILLS } from "../data/skills";
 import { SITE, DOSSIER } from "../data/site";
 import { usePageTitle } from "../lib/usePageTitle";
@@ -74,8 +74,12 @@ export default function HomePage() {
             }
           />
           <div className="card-grid">
-            {FEATURED_PROJECTS.map((project, index) => (
-              <ProjectCard key={project.id} project={project} index={index + 1} />
+            {FEATURED_PROJECTS.map((project) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                index={PROJECTS.indexOf(project) + 1}
+              />
             ))}
           </div>
         </div>

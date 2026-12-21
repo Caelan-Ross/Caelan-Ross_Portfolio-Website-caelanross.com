@@ -21,6 +21,11 @@ test.describe("Accessibility (axe)", () => {
         results.violations,
         JSON.stringify(results.violations, null, 2),
       ).toEqual([]);
+
+      const title = await page.title();
+      const bodyText = await page.locator("body").innerText();
+      expect(title, `${path} title contains an em dash or semicolon`).not.toMatch(/[\u2014;]/);
+      expect(bodyText, `${path} body text contains an em dash or semicolon`).not.toMatch(/[\u2014;]/);
     });
   }
 

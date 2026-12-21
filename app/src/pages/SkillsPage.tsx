@@ -13,8 +13,8 @@ export default function SkillsPage() {
           Skills &amp; <em>tools.</em>
         </h1>
         <p className="page-head__lede">
-          The stack I reach for across frontend, backend, infrastructure, and delivery.
-          Years reflect hands-on use and are reviewed explicitly.
+          The stack I reach for across frontend, backend, infrastructure, and delivery,
+          with years of hands-on experience.
         </p>
       </header>
 

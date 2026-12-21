@@ -37,7 +37,7 @@ test.describe("Mobile experience", () => {
     await mobileNav.getByRole("link", { name: "Contact" }).click();
 
     await expect(page).toHaveURL(/\/contact$/);
-    await expect(page).toHaveTitle("Contact — Caelan Ross");
+    await expect(page).toHaveTitle("Contact | Caelan Ross");
     await expect(
       page.getByRole("heading", { level: 1, name: /let's talk/i }),
     ).toBeVisible();

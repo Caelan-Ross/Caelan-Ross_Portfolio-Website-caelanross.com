@@ -6,7 +6,7 @@ interface ProjectCardProps {
   project: Project;
   /** Stable one-based index across the full project list. */
   index: number;
-  /** Heading level for the title. `h3` under a section heading on Home; `h2` on the Projects index. */
+  /** Heading level for the title: `h3` under a section heading on Home, `h2` on the Projects index. */
   headingLevel?: 2 | 3;
 }
 

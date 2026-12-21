@@ -14,7 +14,7 @@ export default function ContactPage() {
           Let's <em>talk.</em>
         </h1>
         <p className="page-head__lede">
-          Have a role, a project, or a problem worth solving? Send a note — I read every
+          Have a role, a project, or a problem worth solving? Send a note. I read every
           message.
         </p>
       </header>

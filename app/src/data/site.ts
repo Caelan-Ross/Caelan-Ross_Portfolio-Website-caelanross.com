@@ -12,10 +12,10 @@ export const SITE = {
   liveUrl: "https://caelanross.netlify.app",
   education: "Full Stack Web Development Diploma, University of Alberta",
   yearsExperience: "5+ years",
-  lede: "I build reliable software — greenfield products, modernized legacy systems, and the infrastructure they run on.",
+  lede: "I build reliable software: greenfield products, modernized legacy systems, and the infrastructure they run on.",
   about: [
     "I'm a Greenfield Full Stack Developer at Boeing, based in Richmond, BC, with over 5 years of professional experience in full stack development and a Full Stack Web Development Diploma from the University of Alberta.",
-    "My work spans greenfield application development, legacy system modernization, backend services, and self-hosted Linux infrastructure — focused on building reliable, maintainable software with teams that care about craft.",
+    "My work spans greenfield application development, legacy system modernization, backend services, and self-hosted Linux infrastructure. I focus on building reliable, maintainable software with teams that care about craft.",
   ],
 } as const;
 

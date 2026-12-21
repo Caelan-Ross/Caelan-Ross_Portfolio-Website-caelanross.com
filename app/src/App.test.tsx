@@ -14,13 +14,13 @@ describe("App routing", () => {
       await screen.findByRole("heading", { level: 1, name: /caelan ross/i }),
     ).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Experience" })).toBeInTheDocument();
-    expect(document.title).toBe("Caelan Ross — Greenfield Full Stack Developer");
+    expect(document.title).toBe("Caelan Ross | Greenfield Full Stack Developer");
   });
 
   it.each([
-    ["/projects", /selected work/i, "Projects — Caelan Ross"],
-    ["/skills", /skills & tools/i, "Skills — Caelan Ross"],
-    ["/contact", /let's talk/i, "Contact — Caelan Ross"],
+    ["/projects", /selected work/i, "Projects | Caelan Ross"],
+    ["/skills", /skills & tools/i, "Skills | Caelan Ross"],
+    ["/contact", /let's talk/i, "Contact | Caelan Ross"],
   ])("renders %s with its own title", async (path, heading, title) => {
     renderAt(path);
     expect(await screen.findByRole("heading", { level: 1, name: heading })).toBeInTheDocument();
@@ -32,7 +32,7 @@ describe("App routing", () => {
     expect(
       await screen.findByRole("heading", { level: 1, name: /page not found/i }),
     ).toBeInTheDocument();
-    expect(document.title).toBe("Page not found — Caelan Ross");
+    expect(document.title).toBe("Page not found | Caelan Ross");
   });
 
   it("always renders shared landmarks and a skip link", () => {

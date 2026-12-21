@@ -24,6 +24,7 @@ describe("sendContactEmail", () => {
     expect(url).toBe(EMAILJS_ENDPOINT);
     expect(init.method).toBe("POST");
     expect(init.headers).toEqual({ "Content-Type": "application/json" });
+    expect(init.signal).toBeInstanceOf(AbortSignal);
     expect(JSON.parse(String(init.body))).toEqual({
       service_id: "service_am3pm6d",
       template_id: "template_zt0o7i3",

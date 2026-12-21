@@ -2,14 +2,14 @@ import { expect, test } from "@playwright/test";
 import { waitForFonts } from "./helpers";
 
 const NAV_SECTIONS = [
-  { path: "/projects", label: "Projects", heading: /selected work/i, title: "Projects — Caelan Ross" },
-  { path: "/skills", label: "Skills", heading: /skills & tools/i, title: "Skills — Caelan Ross" },
-  { path: "/contact", label: "Contact", heading: /let's talk/i, title: "Contact — Caelan Ross" },
+  { path: "/projects", label: "Projects", heading: /selected work/i, title: "Projects | Caelan Ross" },
+  { path: "/skills", label: "Skills", heading: /skills & tools/i, title: "Skills | Caelan Ross" },
+  { path: "/contact", label: "Contact", heading: /let's talk/i, title: "Contact | Caelan Ross" },
   {
     path: "/",
     label: "Home",
     heading: /caelan ross/i,
-    title: "Caelan Ross — Greenfield Full Stack Developer",
+    title: "Caelan Ross | Greenfield Full Stack Developer",
   },
 ] as const;
 
@@ -19,7 +19,7 @@ test.describe("site navigation and pages", () => {
   }) => {
     await page.goto("/");
 
-    await expect(page).toHaveTitle("Caelan Ross — Greenfield Full Stack Developer");
+    await expect(page).toHaveTitle("Caelan Ross | Greenfield Full Stack Developer");
     await expect(
       page.getByRole("heading", { level: 1, name: /caelan ross/i }),
     ).toBeVisible();
@@ -86,7 +86,7 @@ test.describe("site navigation and pages", () => {
 
     await page.goBack();
     await expect(page).toHaveURL(/\/contact$/);
-    await expect(page).toHaveTitle("Contact — Caelan Ross");
+    await expect(page).toHaveTitle("Contact | Caelan Ross");
   });
 
   test("exposes document metadata, footer links, and a served resume", async ({ page }) => {
@@ -103,7 +103,7 @@ test.describe("site navigation and pages", () => {
     );
     await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
       "content",
-      "Caelan Ross — Greenfield Full Stack Developer",
+      "Caelan Ross | Greenfield Full Stack Developer",
     );
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
       "content",
@@ -172,7 +172,7 @@ test.describe("site navigation and pages", () => {
   test("unknown routes show a friendly 404 that returns home", async ({ page }) => {
     await page.goto("/this-route-does-not-exist");
 
-    await expect(page).toHaveTitle("Page not found — Caelan Ross");
+    await expect(page).toHaveTitle("Page not found | Caelan Ross");
     await expect(
       page.getByRole("heading", { level: 1, name: /page not found/i }),
     ).toBeVisible();
@@ -181,7 +181,7 @@ test.describe("site navigation and pages", () => {
     await page.getByRole("link", { name: /return home/i }).click();
 
     await expect(page).toHaveURL(/\/$/);
-    await expect(page).toHaveTitle("Caelan Ross — Greenfield Full Stack Developer");
+    await expect(page).toHaveTitle("Caelan Ross | Greenfield Full Stack Developer");
     await expect(
       page.getByRole("heading", { level: 1, name: /caelan ross/i }),
     ).toBeVisible();
