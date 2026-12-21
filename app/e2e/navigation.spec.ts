@@ -214,6 +214,43 @@ test.describe("site navigation and pages", () => {
     const securityText = await securityResponse.text();
     expect(securityText).toContain("Contact: mailto:caelan.ross@gmail.com");
     expect(securityText).toContain("Expires:");
+
+    for (const { file, title, canonical } of [
+      {
+        file: "/projects.html",
+        title: "Projects | Caelan Ross",
+        canonical: "https://caelanross.netlify.app/projects",
+      },
+      {
+        file: "/skills.html",
+        title: "Skills | Caelan Ross",
+        canonical: "https://caelanross.netlify.app/skills",
+      },
+      {
+        file: "/contact.html",
+        title: "Contact | Caelan Ross",
+        canonical: "https://caelanross.netlify.app/contact",
+      },
+      {
+        file: "/privacy.html",
+        title: "Privacy | Caelan Ross",
+        canonical: "https://caelanross.netlify.app/privacy",
+      },
+    ]) {
+      const response = await page.request.get(file);
+      expect(response.status(), `${file} failed to load`).toBe(200);
+      const html = await response.text();
+      expect(html).toContain(`<title>${title}</title>`);
+      expect(html).toContain(`<link rel="canonical" href="${canonical}" />`);
+      expect(html).toContain(`<meta property="og:url" content="${canonical}" />`);
+    }
+
+    const notFoundHtmlResponse = await page.request.get("/404.html");
+    expect(notFoundHtmlResponse.status()).toBe(200);
+    const notFoundHtml = await notFoundHtmlResponse.text();
+    expect(notFoundHtml).toContain("<title>Page not found | Caelan Ross</title>");
+    expect(notFoundHtml).toContain('<meta name="robots" content="noindex" />');
+    expect(notFoundHtml).not.toContain('rel="canonical"');
   });
 
   test("updates canonical URLs per route and exposes the privacy policy from the footer", async ({

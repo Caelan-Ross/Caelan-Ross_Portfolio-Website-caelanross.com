@@ -1,13 +1,13 @@
 import ContactForm from "../components/ContactForm";
+import { ROUTE_META } from "../data/routes";
 import { SITE } from "../data/site";
 import { usePageTitle } from "../lib/usePageTitle";
 import "./contact.css";
 
 export default function ContactPage() {
-  usePageTitle("Contact", {
-    path: "/contact",
-    description:
-      "Get in touch with Caelan Ross regarding full-stack engineering roles, legacy modernization, or self-hosted infrastructure.",
+  usePageTitle(ROUTE_META.contact.pageTitle, {
+    path: ROUTE_META.contact.path,
+    description: ROUTE_META.contact.description,
   });
 
   return (

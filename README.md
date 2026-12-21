@@ -10,7 +10,7 @@ Personal portfolio for Caelan Ross, Greenfield Full Stack Developer. Content is 
 - **Modern toolchain**: Migrated from Create React App and MUI v5 to Vite 8, React 18, strict TypeScript, React Router 7, and hand-written CSS tokens.
 - **Typed single-source content**: Moved site details, projects, experience, and skills into `app/src/data/` so Home, Projects, Skills, Contact, and tests all read the same records.
 - **Content and UX fixes**: Removed the unrelated `gcal-embed` link from the Self-Hosted Homelab project, replaced drifting date-offset skill years with explicit values across 8 categories and 46 skills, added accessible mobile navigation with scroll-lock cleanup on resize, sticky-header anchor offsets, and a 15-second EmailJS request timeout with a direct `mailto:` fallback.
-- **Automated verification**: Added ESLint, strict TypeScript checking, 57 unit tests (Vitest + Testing Library), and 46 Playwright end-to-end tests across desktop Chromium, mobile Chromium (Pixel 7), and mobile WebKit (iPhone 14) with axe-core accessibility scans.
+- **Automated verification**: Added GitHub Actions CI, Dependabot, ESLint, strict TypeScript checking, unit tests (Vitest + Testing Library), and Playwright end-to-end tests across desktop Chromium, mobile Chromium (Pixel 7), and mobile WebKit (iPhone 14) with axe-core accessibility scans.
 
 ## Design documentation
 
@@ -28,6 +28,7 @@ The redesign was decided before implementation and validated against the previou
 | `/projects` | All seven projects, filterable by All / Professional / Personal, with expandable technical details and repository links for public projects only |
 | `/skills` | Eight categories and 46 skills with explicit years of hands-on use |
 | `/contact` | Contact details and a validated contact form delivered through EmailJS |
+| `/privacy` | Privacy policy covering cookieless Cloudflare Web Analytics, EmailJS, and Netlify logs |
 | `*` | Friendly 404 with a route back home |
 
 ## Tech stack
@@ -61,9 +62,9 @@ Visit `http://localhost:3000`.
 | `npm run preview` | Serve the production build locally on port 4173 |
 | `npm run lint` | Run ESLint (TypeScript + React hooks rules) |
 | `npm run typecheck` | Run `tsc --noEmit` |
-| `npm test` | Run unit tests (57) |
+| `npm test` | Run unit tests (Vitest + Testing Library) |
 | `npm run test:watch` | Run unit tests in watch mode |
-| `npm run test:e2e` | Build, serve on `127.0.0.1:4173`, and run Playwright (46) |
+| `npm run test:e2e` | Build, serve on `127.0.0.1:4173`, and run Playwright + axe-core |
 
 Playwright browsers are pinned to `@playwright/test@1.66.1`. Run `npx playwright install chromium webkit` once if the matching browser builds are not already installed.
 
@@ -97,7 +98,7 @@ Netlify serves the SPA:
 - **Base directory**: `app`
 - **Build command**: `npm run build`
 - **Publish directory**: `app/build` (or `build` relative to the base directory)
-- **SPA fallback**: `app/public/_redirects` (`/* /index.html 200`)
+- **SPA routing & static route HTML**: `app/vite.config.ts` emits per-route static HTML (`projects.html`, `skills.html`, `contact.html`, `privacy.html`, `404.html`) with route-specific meta/OG tags, served via `app/public/_redirects` and a Netlify Edge Function (`app/netlify/edge-functions/strip-trailing-slash.ts`) for canonical 301 trailing-slash redirects.
 
 ## Contact
 
