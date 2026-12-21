@@ -10,8 +10,19 @@ const NAV_LINKS = [
   { to: "/contact", label: "Contact", end: false },
 ] as const;
 
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+function isVisibleElement(element: HTMLElement): boolean {
+  if (element.hidden || element.closest("[hidden]")) return false;
+  const style = window.getComputedStyle(element);
+  return style.display !== "none" && style.visibility !== "hidden";
+}
+
 export default function SiteHeader() {
   const location = useLocation();
+  const headerRef = useRef<HTMLElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
 
@@ -29,8 +40,30 @@ export default function SiteHeader() {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setMenuPath(null);
-        toggleRef.current?.focus();
+        toggleRef.current?.focus({ preventScroll: true });
+        return;
       }
+
+      if (event.key !== "Tab") return;
+
+      const candidates = [
+        ...(headerRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR) ?? []),
+        ...(menuRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR) ?? []),
+      ].filter(isVisibleElement);
+
+      if (candidates.length === 0) return;
+
+      event.preventDefault();
+      const active = document.activeElement as HTMLElement | null;
+      const currentIndex = active ? candidates.indexOf(active) : -1;
+      const nextIndex = event.shiftKey
+        ? currentIndex <= 0
+          ? candidates.length - 1
+          : currentIndex - 1
+        : currentIndex === -1 || currentIndex >= candidates.length - 1
+          ? 0
+          : currentIndex + 1;
+      candidates[nextIndex].focus({ preventScroll: true });
     };
 
     const mediaQuery =
@@ -46,7 +79,7 @@ export default function SiteHeader() {
     document.addEventListener("keydown", handleKeyDown);
     mediaQuery?.addEventListener("change", handleViewportChange);
     document.body.classList.add("menu-open");
-    firstLinkRef.current?.focus();
+    firstLinkRef.current?.focus({ preventScroll: true });
 
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
@@ -56,61 +89,74 @@ export default function SiteHeader() {
   }, [open]);
 
   return (
-    <header className="site-header">
-      <div className="container site-header__inner">
-        <Link
-          to="/"
-          className="site-header__brand"
-          aria-label={`${SITE.name}, home`}
-          onClick={closeMenu}
-        >
-          <span className="site-header__mark" aria-hidden="true" />
-          <span>{SITE.name}</span>
-        </Link>
+    <>
+      <header
+        ref={headerRef}
+        className={open ? "site-header is-menu-open" : "site-header"}
+      >
+        <div className="container site-header__inner">
+          <Link
+            to="/"
+            className="site-header__brand"
+            aria-label={`${SITE.name}, home`}
+            onClick={closeMenu}
+          >
+            <span className="site-header__mark" aria-hidden="true" />
+            <span>{SITE.name}</span>
+          </Link>
 
-        <nav className="site-header__nav" aria-label="Primary">
-          {NAV_LINKS.map(({ to, label, end }) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={end}
-              className={({ isActive }) =>
-                isActive ? "site-header__link is-active" : "site-header__link"
-              }
-            >
-              {label}
-            </NavLink>
-          ))}
-        </nav>
+          <nav className="site-header__nav" aria-label="Primary">
+            {NAV_LINKS.map(({ to, label, end }) => (
+              <NavLink
+                key={to}
+                to={to}
+                end={end}
+                className={({ isActive }) =>
+                  isActive ? "site-header__link is-active" : "site-header__link"
+                }
+              >
+                {label}
+              </NavLink>
+            ))}
+          </nav>
 
-        <a
-          className="btn btn--ghost btn--sm site-header__resume"
-          href={SITE.resumeUrl}
-          target="_blank"
-          rel="noreferrer"
-        >
-          Résumé <span aria-hidden="true">↗</span>
-          <span className="visually-hidden"> (opens in a new tab)</span>
-        </a>
+          <a
+            className="btn btn--ghost btn--sm site-header__resume"
+            href={SITE.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Résumé <span aria-hidden="true">↗</span>
+            <span className="visually-hidden"> (opens in a new tab)</span>
+          </a>
 
-        <button
-          ref={toggleRef}
-          type="button"
-          className="site-header__toggle"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? "Close menu" : "Open menu"}
-          onClick={toggleMenu}
-        >
-          <span className="site-header__toggle-box" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </span>
-        </button>
-      </div>
+          <button
+            ref={toggleRef}
+            type="button"
+            className="site-header__toggle"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={toggleMenu}
+          >
+            <span className="site-header__toggle-box" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
+          </button>
+        </div>
+      </header>
 
-      <div id="mobile-menu" className="mobile-menu" hidden={!open}>
+      <div
+        ref={menuRef}
+        id="mobile-menu"
+        className="mobile-menu"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Navigation menu"
+        hidden={!open}
+      >
         <nav className="mobile-menu__nav" aria-label="Mobile">
           {NAV_LINKS.map(({ to, label, end }, index) => (
             <NavLink
@@ -135,7 +181,7 @@ export default function SiteHeader() {
             className="btn btn--primary"
             href={SITE.resumeUrl}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
             Download résumé <span aria-hidden="true">↗</span>
             <span className="visually-hidden"> (opens in a new tab)</span>
@@ -145,6 +191,6 @@ export default function SiteHeader() {
           </a>
         </div>
       </div>
-    </header>
+    </>
   );
 }
