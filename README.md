@@ -41,7 +41,7 @@ The redesign was decided before implementation and validated against the previou
 
 ## Getting started
 
-Requires Node.js 20.19+ (or 22.12+) and npm.
+Requires Node.js 22.22+ (or 24+) and npm.
 
 ```bash
 git clone https://github.com/Caelan-Ross/Caelan-Ross_Portfolio-Website-caelanross.com.git
