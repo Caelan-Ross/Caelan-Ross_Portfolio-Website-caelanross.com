@@ -35,6 +35,28 @@ const SectionHeading = ({ children }) => (
   </Typography>
 );
 
+// ── Experience history (synced with GitHub profile README) ─────────────────
+const EXPERIENCE = [
+  {
+    company: "Boeing",
+    role: "Greenfield Full Stack Developer",
+    dates: "January 2027 – Present",
+    current: true,
+  },
+  {
+    company: "First Canadian Insurance Group",
+    role: "Full Stack Developer",
+    dates: "February 2024 – December 2026",
+    current: false,
+  },
+  {
+    company: "CreativeMITE",
+    role: "Junior Full Stack Developer",
+    dates: "March 2021 – November 2023",
+    current: false,
+  },
+];
+
 // ── Core skills shown on the home page ─────────────────────────────────────
 const CORE_SKILLS = [
   {
@@ -51,7 +73,7 @@ const CORE_SKILLS = [
   },
   {
     label: "SQL & Databases",
-    detail: "Schema design, DB2, MariaDB, MySQL — query tuning and migrations",
+    detail: "Schema design, DB2, MariaDB, MySQL, query tuning, and migrations",
   },
   {
     label: "Linux & Infrastructure",
@@ -218,13 +240,98 @@ const Home = () => {
       <Typography
         variant="h4"
         align="center"
-        sx={{ mb: 6, color: "text.secondary" }}
+        sx={{
+          mb: 6,
+          color: "text.secondary",
+          fontSize: { xs: "1.2rem", sm: "1.55rem", md: "2rem" },
+        }}
       >
-        Full Stack Developer
+        Greenfield Full Stack Developer @ Boeing
       </Typography>
 
       {/* About Me */}
       <About />
+
+      {/* Experience */}
+      <Box sx={{ mt: 8 }}>
+        <Box sx={{ mb: 3 }}>
+          <SectionHeading>Experience</SectionHeading>
+        </Box>
+
+        <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+          {EXPERIENCE.map((item, i) => (
+            <Box
+              key={i}
+              sx={{
+                backgroundColor: "#161b22",
+                border: item.current
+                  ? "1px solid rgba(88, 166, 255, 0.35)"
+                  : "1px solid #30363d",
+                borderRadius: 2,
+                p: 2.5,
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: { xs: "flex-start", sm: "center" },
+                flexDirection: { xs: "column", sm: "row" },
+                gap: 1,
+                transition: "border-color 0.2s ease, box-shadow 0.2s ease",
+                "&:hover": {
+                  borderColor: "rgba(88, 166, 255, 0.45)",
+                  boxShadow: "0 4px 16px rgba(88, 166, 255, 0.08)",
+                },
+              }}
+            >
+              <Box>
+                <Box sx={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 1 }}>
+                  <Typography
+                    variant="subtitle1"
+                    sx={{
+                      fontFamily: '"Space Mono", monospace',
+                      fontSize: "0.95rem",
+                      color: item.current ? "#58a6ff" : "#e6edf3",
+                    }}
+                  >
+                    {item.role}
+                  </Typography>
+                  {item.current && (
+                    <Chip
+                      label="Current"
+                      size="small"
+                      sx={{
+                        backgroundColor: "rgba(88, 166, 255, 0.12)",
+                        color: "#58a6ff",
+                        border: "1px solid rgba(88, 166, 255, 0.3)",
+                        fontFamily: '"Space Mono", monospace',
+                        fontSize: "0.62rem",
+                        height: 22,
+                      }}
+                    />
+                  )}
+                </Box>
+                <Typography
+                  variant="body2"
+                  color="text.secondary"
+                  sx={{ mt: 0.25, fontSize: "0.88rem" }}
+                >
+                  {item.company}
+                </Typography>
+              </Box>
+
+              <Typography
+                variant="body2"
+                color="text.secondary"
+                sx={{
+                  fontFamily: '"Space Mono", monospace',
+                  fontSize: "0.78rem",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {item.dates}
+              </Typography>
+            </Box>
+          ))}
+        </Box>
+      </Box>
 
       {/* Core Skills Preview */}
       <Box sx={{ mt: 8 }}>

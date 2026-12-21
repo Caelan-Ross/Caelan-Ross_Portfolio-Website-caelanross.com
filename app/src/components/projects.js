@@ -263,7 +263,7 @@ const Projects = () => {
           projectDate="July – August 2023"
           link="https://github.com/Caelan-Ross/FSWD-Capstone-Project"
           subtitle="University of Alberta – Full-Stack Web Development"
-          overview="Group project for local business 'The Battery Doctor' — a full invoice and customer management system built as the final capstone for the Full-Stack Web Development program."
+          overview="Group project for local business 'The Battery Doctor', a full invoice and customer management system built as the final capstone for the Full-Stack Web Development program."
           techStack="C#, ASP.NET Core, Next.js, MariaDB, Entity Framework, Axios, MUI"
           techOverview="Users can create and manage customers, inventory, and invoices. Each operation triggers CRUD calls to the C# API connected to MariaDB. The invoice system uses unique serials to link customers to hardware, and supports warranty tracking and data exports."
         />

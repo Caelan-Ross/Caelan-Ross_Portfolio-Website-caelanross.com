@@ -36,18 +36,17 @@ const About = () => {
         variant="body1"
         sx={{ fontSize: "1.1rem", lineHeight: 1.8, color: "rgba(230, 237, 243, 0.85)" }}
       >
-        I'm based in <strong>Sherwood Park, Alberta</strong>, with over{" "}
-        <strong>4 years of professional experience</strong> in Full Stack
-        Development and a <strong>2-year Diploma in Full-Stack Web Development</strong>{" "}
-        from the <strong>University of Alberta</strong>.
+        I'm a <strong>Greenfield Full Stack Developer</strong> at{" "}
+        <strong>Boeing</strong>, based in <strong>Richmond, BC</strong>,
+        with over <strong>5 years of professional experience</strong> in Full Stack
+        Development and a <strong>Full Stack Web Development Diploma</strong> from
+        the <strong>University of Alberta</strong>.
         <br />
         <br />
-        I'm open to both <strong>remote positions</strong> and potential{" "}
-        <strong>relocation</strong> throughout <strong>Alberta</strong> and{" "}
-        <strong>British Columbia</strong>. I'm looking to grow beyond web
-        development into broader engineering challenges: backend systems,
-        infrastructure, and anywhere that good software gets built with
-        teams that care about craft.
+        My work spans greenfield application development, legacy system
+        modernization, backend services, and self-hosted Linux infrastructure,
+        focused on building reliable, maintainable software with teams that care
+        about craft.
       </Typography>
     </Box>
   );
