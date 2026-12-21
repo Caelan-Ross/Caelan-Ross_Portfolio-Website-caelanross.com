@@ -4,12 +4,16 @@ import SectionHeading from "../components/SectionHeading";
 import { EXPERIENCE } from "../data/experience";
 import { FEATURED_PROJECTS, PROJECTS } from "../data/projects";
 import { CORE_SKILLS } from "../data/skills";
+import { ROUTE_META } from "../data/routes";
 import { SITE, DOSSIER } from "../data/site";
 import { usePageTitle } from "../lib/usePageTitle";
 import "./home.css";
 
 export default function HomePage() {
-  usePageTitle(undefined, { path: "/" });
+  usePageTitle(undefined, {
+    path: ROUTE_META.home.path,
+    description: ROUTE_META.home.description,
+  });
 
   return (
     <>

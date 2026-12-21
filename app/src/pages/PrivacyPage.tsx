@@ -1,3 +1,4 @@
+import { ROUTE_META } from "../data/routes";
 import { SITE } from "../data/site";
 import { usePageTitle } from "../lib/usePageTitle";
 import "./privacy.css";
@@ -32,10 +33,9 @@ const POLICY_SECTIONS: readonly PolicySection[] = [
 ];
 
 export default function PrivacyPage() {
-  usePageTitle("Privacy", {
-    path: "/privacy",
-    description:
-      "How caelanross.netlify.app handles cookieless analytics, contact form submissions, hosting logs, and visitor privacy.",
+  usePageTitle(ROUTE_META.privacy.pageTitle, {
+    path: ROUTE_META.privacy.path,
+    description: ROUTE_META.privacy.description,
   });
 
   return (

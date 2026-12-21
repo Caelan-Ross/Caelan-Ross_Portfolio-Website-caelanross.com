@@ -5,6 +5,7 @@ import {
   filterProjects,
   type ProjectFilter,
 } from "../data/projects";
+import { ROUTE_META } from "../data/routes";
 import { usePageTitle } from "../lib/usePageTitle";
 import "./projects.css";
 
@@ -15,10 +16,9 @@ const FILTERS: ReadonlyArray<{ value: ProjectFilter; label: string }> = [
 ];
 
 export default function ProjectsPage() {
-  usePageTitle("Projects", {
-    path: "/projects",
-    description:
-      "Professional products, legacy modernizations, and personal self-hosted software projects built by Caelan Ross.",
+  usePageTitle(ROUTE_META.projects.pageTitle, {
+    path: ROUTE_META.projects.path,
+    description: ROUTE_META.projects.description,
   });
   const [filter, setFilter] = useState<ProjectFilter>("all");
 

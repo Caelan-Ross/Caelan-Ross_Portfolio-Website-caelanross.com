@@ -1,12 +1,12 @@
+import { ROUTE_META } from "../data/routes";
 import { SKILL_CATEGORIES, formatYears } from "../data/skills";
 import { usePageTitle } from "../lib/usePageTitle";
 import "./skills.css";
 
 export default function SkillsPage() {
-  usePageTitle("Skills", {
-    path: "/skills",
-    description:
-      "Frontend, backend, database, infrastructure, and delivery skills used by Caelan Ross with explicit years of hands-on experience.",
+  usePageTitle(ROUTE_META.skills.pageTitle, {
+    path: ROUTE_META.skills.path,
+    description: ROUTE_META.skills.description,
   });
 
   return (

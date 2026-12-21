@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
+import { ROUTE_META } from "../data/routes";
 import { usePageTitle } from "../lib/usePageTitle";
 import "./not-found.css";
 
 export default function NotFoundPage() {
-  usePageTitle("Page not found", {
-    noindex: true,
-    description: "The requested page could not be found on caelanross.netlify.app.",
+  usePageTitle(ROUTE_META.notFound.pageTitle, {
+    noindex: ROUTE_META.notFound.noindex,
+    description: ROUTE_META.notFound.description,
   });
 
   return (

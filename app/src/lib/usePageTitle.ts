@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { DEFAULT_DESCRIPTION } from "../data/routes";
 import { SITE } from "../data/site";
 
 export interface PageMetaOptions {
@@ -9,9 +10,6 @@ export interface PageMetaOptions {
   /** When true (e.g. 404), adds `<meta name="robots" content="noindex">` and omits canonical. */
   noindex?: boolean;
 }
-
-const DEFAULT_DESCRIPTION =
-  "Caelan Ross is a Greenfield Full Stack Developer at Boeing in Richmond, BC, building reliable software across greenfield products, modernized legacy systems, and self-hosted infrastructure.";
 
 function upsertMeta(selector: string, attrs: Record<string, string>, content: string) {
   let element = document.head.querySelector<HTMLMetaElement>(selector);
