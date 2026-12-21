@@ -114,8 +114,8 @@ describe("skills data", () => {
 describe("site data", () => {
   it("has working contact and profile targets", () => {
     expect(SITE.email).toMatch(/^[^\s@]+@[^\s@]+\.[^\s@]+$/);
-    expect(SITE.phone.href).toBe("tel:+17805548861");
     expect(SITE.github).toBe("https://github.com/Caelan-Ross");
+    expect(SITE.linkedin).toBe("https://www.linkedin.com/in/caelan-ross");
     expect(SITE.resumeUrl).toBe("/resume.pdf");
     expect(SITE.repoUrl).toContain("github.com/Caelan-Ross/");
   });

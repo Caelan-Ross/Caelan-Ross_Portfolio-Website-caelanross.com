@@ -4,7 +4,11 @@ import { usePageTitle } from "../lib/usePageTitle";
 import "./contact.css";
 
 export default function ContactPage() {
-  usePageTitle("Contact");
+  usePageTitle("Contact", {
+    path: "/contact",
+    description:
+      "Get in touch with Caelan Ross regarding full-stack engineering roles, legacy modernization, or self-hosted infrastructure.",
+  });
 
   return (
     <div className="page">
@@ -35,9 +39,12 @@ export default function ContactPage() {
               </dd>
             </div>
             <div className="contact-list__row">
-              <dt>Phone</dt>
+              <dt>LinkedIn</dt>
               <dd>
-                <a href={SITE.phone.href}>{SITE.phone.display}</a>
+                <a href={SITE.linkedin} target="_blank" rel="noreferrer">
+                  linkedin.com/in/caelan-ross <span aria-hidden="true">↗</span>
+                  <span className="visually-hidden"> (opens in a new tab)</span>
+                </a>
               </dd>
             </div>
             <div className="contact-list__row">

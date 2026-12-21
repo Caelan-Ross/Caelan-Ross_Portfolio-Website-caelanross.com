@@ -4,8 +4,8 @@ export const SITE = {
   company: "Boeing",
   location: "Richmond, BC",
   email: "caelan.ross@gmail.com",
-  phone: { display: "+1 (780) 554-8861", href: "tel:+17805548861" },
   github: "https://github.com/Caelan-Ross",
+  linkedin: "https://www.linkedin.com/in/caelan-ross",
   repoUrl:
     "https://github.com/Caelan-Ross/Caelan-Ross_Portfolio-Website-caelanross.com",
   resumeUrl: "/resume.pdf",

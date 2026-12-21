@@ -364,3 +364,127 @@ ol {
     scroll-behavior: auto !important;
   }
 }
+
+/* ── No-JS fallback ────────────────────────────────────────────────── */
+
+.noscript-fallback {
+  padding-block: clamp(56px, 10vw, 112px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.noscript-fallback__title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+}
+
+.noscript-fallback__title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.noscript-fallback__copy {
+  max-width: 56ch;
+  color: var(--muted);
+}
+
+.noscript-fallback__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.noscript-fallback__links a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.noscript-fallback__links a:hover {
+  color: var(--accent);
+}
+
+/* ── Print stylesheet ──────────────────────────────────────────────── */
+
+@media print {
+  :root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --bg-elevated: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #ffffff;
+    --line: #d4d4d4;
+    --line-strong: #888888;
+    --ink: #111111;
+    --ink-soft: #222222;
+    --muted: #4a4a4a;
+    --accent: #b83a14;
+    --accent-hover: #b83a14;
+    --accent-ink: #ffffff;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  .skip-link,
+  .site-header__nav,
+  .site-header__resume,
+  .site-header__toggle,
+  .mobile-menu,
+  .hero__actions,
+  .section-head__action,
+  .projects-toolbar,
+  .project-card__toggle,
+  .contact-form,
+  .site-footer__cta {
+    display: none !important;
+  }
+
+  .site-header {
+    position: static;
+    height: auto;
+    padding-block: 12pt;
+    background: #ffffff !important;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .hero,
+  .site-footer {
+    background: #ffffff !important;
+  }
+
+  .section {
+    padding-block: 18pt;
+  }
+
+  .project-card,
+  .experience-row,
+  .skill-group,
+  .privacy-row,
+  .hero__aside {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .project-card__details[hidden] {
+    display: block !important;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}

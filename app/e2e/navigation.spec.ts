@@ -118,6 +118,10 @@ test.describe("site navigation and pages", () => {
       name: "Caelan Ross",
       jobTitle: "Greenfield Full Stack Developer",
       worksFor: { "@type": "Organization", name: "Boeing" },
+      sameAs: [
+        "https://github.com/Caelan-Ross",
+        "https://www.linkedin.com/in/caelan-ross",
+      ],
     });
 
     const footer = page.getByRole("contentinfo");
@@ -129,6 +133,10 @@ test.describe("site navigation and pages", () => {
       "href",
       "https://github.com/Caelan-Ross",
     );
+    await expect(footer.getByRole("link", { name: /linkedin/i })).toHaveAttribute(
+      "href",
+      "https://www.linkedin.com/in/caelan-ross",
+    );
     await expect(footer.getByRole("link", { name: /résumé/i })).toHaveAttribute(
       "href",
       "/resume.pdf",
@@ -136,6 +144,10 @@ test.describe("site navigation and pages", () => {
     await expect(footer.getByRole("link", { name: /source/i })).toHaveAttribute(
       "href",
       "https://github.com/Caelan-Ross/Caelan-Ross_Portfolio-Website-caelanross.com",
+    );
+    await expect(footer.getByRole("link", { name: /^privacy$/i })).toHaveAttribute(
+      "href",
+      "/privacy",
     );
 
     const header = page.getByRole("banner");
@@ -155,6 +167,69 @@ test.describe("site navigation and pages", () => {
     const ogResponse = await page.request.get("/og.png");
     expect(ogResponse.status()).toBe(200);
     expect(ogResponse.headers()["content-type"]).toContain("image/png");
+
+    const robotsResponse = await page.request.get("/robots.txt");
+    expect(robotsResponse.status()).toBe(200);
+    expect(await robotsResponse.text()).toContain(
+      "Sitemap: https://caelanross.netlify.app/sitemap.xml",
+    );
+
+    const sitemapResponse = await page.request.get("/sitemap.xml");
+    expect(sitemapResponse.status()).toBe(200);
+    const sitemapText = await sitemapResponse.text();
+    expect(sitemapText).toContain("https://caelanross.netlify.app/projects");
+    expect(sitemapText).toContain("https://caelanross.netlify.app/privacy");
+
+    await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute(
+      "href",
+      "/icon.svg",
+    );
+    await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute(
+      "href",
+      "/apple-touch-icon.png",
+    );
+    await expect(page.locator('link[rel="manifest"]')).toHaveAttribute(
+      "href",
+      "/site.webmanifest",
+    );
+
+    const manifestResponse = await page.request.get("/site.webmanifest");
+    expect(manifestResponse.status()).toBe(200);
+    const manifest = await manifestResponse.json();
+    expect(manifest.short_name).toBe("Caelan Ross");
+    expect(manifest.icons.map((icon: { src: string }) => icon.src)).toEqual(
+      expect.arrayContaining(["/icon-192.png", "/icon-512.png", "/icon.svg"]),
+    );
+
+    for (const asset of ["/icon.svg", "/apple-touch-icon.png", "/icon-192.png", "/icon-512.png"]) {
+      const response = await page.request.get(asset);
+      expect(response.status(), `${asset} failed to load`).toBe(200);
+    }
+
+    const securityResponse = await page.request.get("/.well-known/security.txt");
+    expect(securityResponse.status()).toBe(200);
+    const securityText = await securityResponse.text();
+    expect(securityText).toContain("Contact: mailto:caelan.ross@gmail.com");
+    expect(securityText).toContain("Expires:");
+  });
+
+  test("updates canonical URLs per route and exposes the privacy policy from the footer", async ({
+    page,
+  }) => {
+    await page.goto("/projects");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      "https://caelanross.netlify.app/projects",
+    );
+
+    await page.getByRole("contentinfo").getByRole("link", { name: /^privacy$/i }).click();
+    await expect(page).toHaveURL(/\/privacy$/);
+    await expect(page).toHaveTitle("Privacy | Caelan Ross");
+    await expect(page.getByRole("heading", { level: 1, name: /privacy policy/i })).toBeVisible();
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      "https://caelanross.netlify.app/privacy",
+    );
   });
 
   test("skip link moves keyboard focus to the main content", async ({ page }) => {
@@ -173,6 +248,8 @@ test.describe("site navigation and pages", () => {
     await page.goto("/this-route-does-not-exist");
 
     await expect(page).toHaveTitle("Page not found | Caelan Ross");
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
     await expect(
       page.getByRole("heading", { level: 1, name: /page not found/i }),
     ).toBeVisible();
@@ -182,6 +259,11 @@ test.describe("site navigation and pages", () => {
 
     await expect(page).toHaveURL(/\/$/);
     await expect(page).toHaveTitle("Caelan Ross | Greenfield Full Stack Developer");
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      "https://caelanross.netlify.app/",
+    );
     await expect(
       page.getByRole("heading", { level: 1, name: /caelan ross/i }),
     ).toBeVisible();

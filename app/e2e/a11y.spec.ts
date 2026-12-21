@@ -6,6 +6,7 @@ const PAGES = [
   { path: "/projects", heading: /selected work/i },
   { path: "/skills", heading: /skills & tools/i },
   { path: "/contact", heading: /let's talk/i },
+  { path: "/privacy", heading: /privacy policy/i },
   { path: "/not-a-real-page", heading: /page not found/i },
 ] as const;
 

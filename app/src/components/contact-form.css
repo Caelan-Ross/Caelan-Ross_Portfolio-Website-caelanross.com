@@ -102,3 +102,30 @@ textarea.field__input {
   opacity: 0.65;
   cursor: wait;
 }
+
+.contact-form__hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.contact-form__disclosure {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.contact-form__disclosure a {
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--dur) var(--ease);
+}
+
+.contact-form__disclosure a:hover {
+  color: var(--accent);
+}
