@@ -1,10 +1,18 @@
-# Caelan Ross | Portfolio
+# Caelan Ross | Portfolio (v3.0)
 
-Personal portfolio for Caelan Ross, Greenfield Full Stack Developer. Content is presented as an **editorial ledger**: graphite and ember, Instrument Serif display type, Inter for reading copy, JetBrains Mono for metadata, and hairline structure instead of a generic card stack.
+Personal portfolio for Caelan Ross, Greenfield Full Stack Developer. Content is presented as an **editorial ledger**: graphite and ember palette, Instrument Serif display type, Inter for reading copy, JetBrains Mono for metadata, and hairline structure instead of a generic card stack.
 
 **Live site**: [caelanross.netlify.app](https://caelanross.netlify.app)
 
-## Design
+## What's new in v3.0
+
+- **Editorial ledger redesign**: Rebuilt from the ground up with a graphite and ember palette, Instrument Serif / Inter / JetBrains Mono typography, hairline structure, and WCAG AA+ contrast across all text tokens.
+- **Modern toolchain**: Migrated from Create React App and MUI v5 to Vite 8, React 18, strict TypeScript, React Router 7, and hand-written CSS tokens.
+- **Typed single-source content**: Moved site details, projects, experience, and skills into `app/src/data/` so Home, Projects, Skills, Contact, and tests all read the same records.
+- **Content and UX fixes**: Removed the unrelated `gcal-embed` link from the Self-Hosted Homelab project, replaced drifting date-offset skill years with explicit values across 8 categories and 46 skills, added accessible mobile navigation with scroll-lock cleanup on resize, sticky-header anchor offsets, and a 15-second EmailJS request timeout with a direct `mailto:` fallback.
+- **Automated verification**: Added ESLint, strict TypeScript checking, 53 unit tests (Vitest + Testing Library), and 29 Playwright end-to-end tests across desktop Chromium and mobile Pixel 7 with axe-core accessibility scans.
+
+## Design documentation
 
 The redesign was decided before implementation and validated against the previous site:
 
@@ -22,14 +30,12 @@ The redesign was decided before implementation and validated against the previou
 | `/contact` | Contact details and a validated contact form delivered through EmailJS |
 | `*` | Friendly 404 with a route back home |
 
-All content lives in typed modules under `app/src/data/` (`site.ts`, `projects.ts`, `experience.ts`, `skills.ts`) so the home page, projects page, and tests read from the same records.
-
 ## Tech stack
 
 - **Framework**: React 18 + TypeScript (strict), built with Vite 8
 - **Routing**: React Router 7 (client-side routes with SPA fallback)
-- **Styling**: hand-written CSS with design tokens (`app/src/styles/tokens.css`, `base.css`), with no UI framework
-- **Contact**: direct EmailJS REST call with native validation
+- **Styling**: Hand-written CSS with design tokens (`app/src/styles/tokens.css`, `app/src/styles/base.css`), with no UI framework
+- **Contact**: Direct EmailJS REST API call with client-side validation and request timeout
 - **Unit tests**: Vitest + Testing Library + user-event
 - **E2E tests**: Playwright (desktop Chromium and mobile) + axe-core accessibility scans
 
@@ -50,12 +56,13 @@ Visit `http://localhost:3000`.
 
 | Command | Purpose |
 |---|---|
-| `npm run dev` | Start the Vite dev server |
+| `npm run dev` | Start the Vite dev server on port 3000 |
 | `npm run build` | Type-check and build to `app/build/` |
-| `npm run preview` | Serve the production build locally |
-| `npm run lint` | ESLint (TypeScript + React hooks rules) |
-| `npm run typecheck` | `tsc --noEmit` |
-| `npm test` | Unit tests (53) |
+| `npm run preview` | Serve the production build locally on port 4173 |
+| `npm run lint` | Run ESLint (TypeScript + React hooks rules) |
+| `npm run typecheck` | Run `tsc --noEmit` |
+| `npm test` | Run unit tests (53) |
+| `npm run test:watch` | Run unit tests in watch mode |
 | `npm run test:e2e` | Build, serve on `127.0.0.1:4173`, and run Playwright (29) |
 
 Playwright browsers are pinned to `@playwright/test@1.66.1`. Run `npx playwright install chromium` once if the matching Chromium build is not already installed.
@@ -81,13 +88,6 @@ Netlify serves the SPA:
 - **Publish directory**: `app/build` (or `build` relative to the base directory)
 - **SPA fallback**: `app/public/_redirects` (`/* /index.html 200`)
 
-## Content corrections from the previous site
-
-- Removed the unrelated `gcal-embed` repository link from the Self-Hosted Homelab project, so internal projects now render without a repository action.
-- Replaced the drifting date-offset skill-year calculation with explicit `years` values across 8 categories and 46 skills.
-- Featured projects now come from the single project data source instead of duplicated markup.
-- Removed unused dependencies, dead CSS bundles, root lockfile, and CRA boilerplate.
-
 ## Contact
 
 - Website: https://caelanross.netlify.app
@@ -96,4 +96,4 @@ Netlify serves the SPA:
 
 ---
 
-*Last updated: December 2026*
+*Last updated: December 2026 (v3.0)*
