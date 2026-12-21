@@ -23,6 +23,11 @@ export default defineConfig({
       use: { ...devices["Pixel 7"] },
       testMatch: /mobile\.spec\.ts/,
     },
+    {
+      name: "mobile-webkit",
+      use: { ...devices["iPhone 14"] },
+      testMatch: /mobile\.spec\.ts/,
+    },
   ],
   webServer: {
     // Call Vite directly via Node so Playwright does not spawn PowerShell's

@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import SiteHeader from "./SiteHeader";
 
 function renderHeader(initialPath = "/") {
@@ -34,7 +34,16 @@ describe("SiteHeader", () => {
     );
   });
 
-  it("starts with the mobile menu closed and opens it accessibly", async () => {
+  it("renders the mobile menu outside the header so backdrop-filter cannot trap fixed positioning", () => {
+    renderHeader("/");
+
+    const header = screen.getByRole("banner");
+    const mobileMenu = document.getElementById("mobile-menu");
+    expect(mobileMenu).not.toBeNull();
+    expect(header).not.toContainElement(mobileMenu);
+  });
+
+  it("starts with the mobile menu closed and toggles it open and closed accessibly", async () => {
     const user = userEvent.setup();
     renderHeader("/");
 
@@ -46,10 +55,19 @@ describe("SiteHeader", () => {
 
     expect(toggle).toHaveAttribute("aria-expanded", "true");
     expect(toggle).toHaveAttribute("aria-label", "Close menu");
+    expect(screen.getByRole("banner")).toHaveClass("is-menu-open");
     const mobileNav = screen.getByRole("navigation", { name: "Mobile" });
     expect(mobileNav).toBeInTheDocument();
     expect(document.body).toHaveClass("menu-open");
     expect(within(mobileNav).getByRole("link", { name: /home/i })).toHaveFocus();
+
+    await user.click(toggle);
+
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(toggle).toHaveAttribute("aria-label", "Open menu");
+    expect(screen.getByRole("banner")).not.toHaveClass("is-menu-open");
+    expect(screen.queryByRole("navigation", { name: "Mobile" })).not.toBeInTheDocument();
+    expect(document.body).not.toHaveClass("menu-open");
   });
 
   it("closes the mobile menu on Escape and restores focus to the toggle", async () => {
@@ -68,7 +86,7 @@ describe("SiteHeader", () => {
     expect(document.body).not.toHaveClass("menu-open");
   });
 
-  it("closes the mobile menu after navigating", async () => {
+  it("closes the mobile menu after navigating to a new route", async () => {
     const user = userEvent.setup();
     renderHeader("/");
 
@@ -88,6 +106,18 @@ describe("SiteHeader", () => {
     );
   });
 
+  it("closes the mobile menu when clicking the active route link", async () => {
+    const user = userEvent.setup();
+    renderHeader("/");
+
+    await user.click(getMenuToggle());
+    const mobileNav = screen.getByRole("navigation", { name: "Mobile" });
+    await user.click(within(mobileNav).getByRole("link", { name: /home/i }));
+
+    expect(screen.queryByRole("navigation", { name: "Mobile" })).not.toBeInTheDocument();
+    expect(document.body).not.toHaveClass("menu-open");
+  });
+
   it("closes the mobile menu when clicking the brand link on the home route", async () => {
     const user = userEvent.setup();
     renderHeader("/");
@@ -98,6 +128,46 @@ describe("SiteHeader", () => {
     await user.click(screen.getByRole("link", { name: /caelan ross, home/i }));
 
     expect(screen.queryByRole("navigation", { name: "Mobile" })).not.toBeInTheDocument();
+    expect(document.body).not.toHaveClass("menu-open");
+  });
+
+  it("closes the mobile menu and releases scroll lock when viewport resizes to desktop", async () => {
+    const user = userEvent.setup();
+    let changeHandler: ((event: MediaQueryListEvent) => void) | null = null;
+    vi.stubGlobal("matchMedia", () => ({
+      matches: false,
+      addEventListener: (_type: string, listener: (event: MediaQueryListEvent) => void) => {
+        changeHandler = listener;
+      },
+      removeEventListener: vi.fn(),
+    }));
+
+    try {
+      renderHeader("/");
+      await user.click(getMenuToggle());
+      expect(screen.getByRole("navigation", { name: "Mobile" })).toBeInTheDocument();
+      expect(document.body).toHaveClass("menu-open");
+
+      const { act } = await import("@testing-library/react");
+      act(() => {
+        changeHandler?.({ matches: true } as MediaQueryListEvent);
+      });
+
+      expect(screen.queryByRole("navigation", { name: "Mobile" })).not.toBeInTheDocument();
+      expect(document.body).not.toHaveClass("menu-open");
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("cleans up body scroll lock if unmounted while open", async () => {
+    const user = userEvent.setup();
+    const { unmount } = renderHeader("/");
+
+    await user.click(getMenuToggle());
+    expect(document.body).toHaveClass("menu-open");
+
+    unmount();
     expect(document.body).not.toHaveClass("menu-open");
   });
 });

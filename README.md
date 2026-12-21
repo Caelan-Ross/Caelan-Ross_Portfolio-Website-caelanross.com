@@ -10,7 +10,7 @@ Personal portfolio for Caelan Ross, Greenfield Full Stack Developer. Content is 
 - **Modern toolchain**: Migrated from Create React App and MUI v5 to Vite 8, React 18, strict TypeScript, React Router 7, and hand-written CSS tokens.
 - **Typed single-source content**: Moved site details, projects, experience, and skills into `app/src/data/` so Home, Projects, Skills, Contact, and tests all read the same records.
 - **Content and UX fixes**: Removed the unrelated `gcal-embed` link from the Self-Hosted Homelab project, replaced drifting date-offset skill years with explicit values across 8 categories and 46 skills, added accessible mobile navigation with scroll-lock cleanup on resize, sticky-header anchor offsets, and a 15-second EmailJS request timeout with a direct `mailto:` fallback.
-- **Automated verification**: Added ESLint, strict TypeScript checking, 53 unit tests (Vitest + Testing Library), and 29 Playwright end-to-end tests across desktop Chromium and mobile Pixel 7 with axe-core accessibility scans.
+- **Automated verification**: Added ESLint, strict TypeScript checking, 57 unit tests (Vitest + Testing Library), and 46 Playwright end-to-end tests across desktop Chromium, mobile Chromium (Pixel 7), and mobile WebKit (iPhone 14) with axe-core accessibility scans.
 
 ## Design documentation
 
@@ -61,11 +61,11 @@ Visit `http://localhost:3000`.
 | `npm run preview` | Serve the production build locally on port 4173 |
 | `npm run lint` | Run ESLint (TypeScript + React hooks rules) |
 | `npm run typecheck` | Run `tsc --noEmit` |
-| `npm test` | Run unit tests (53) |
+| `npm test` | Run unit tests (57) |
 | `npm run test:watch` | Run unit tests in watch mode |
-| `npm run test:e2e` | Build, serve on `127.0.0.1:4173`, and run Playwright (29) |
+| `npm run test:e2e` | Build, serve on `127.0.0.1:4173`, and run Playwright (46) |
 
-Playwright browsers are pinned to `@playwright/test@1.66.1`. Run `npx playwright install chromium` once if the matching Chromium build is not already installed.
+Playwright browsers are pinned to `@playwright/test@1.66.1`. Run `npx playwright install chromium webkit` once if the matching browser builds are not already installed.
 
 ### Contact form configuration
 
