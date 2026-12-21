@@ -1,0 +1,209 @@
+import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { sendContactEmail } from "../lib/email";
+import {
+  CONTACT_LIMITS,
+  validateContact,
+  type ContactErrors,
+  type ContactField,
+  type ContactValues,
+} from "../lib/validation";
+import "./contact-form.css";
+
+const EMPTY_VALUES: ContactValues = {
+  name: "",
+  email: "",
+  subject: "",
+  message: "",
+};
+
+const FIELD_ORDER: readonly ContactField[] = ["name", "email", "subject", "message"];
+
+type Status = "idle" | "sending" | "success" | "error";
+
+export default function ContactForm() {
+  const [values, setValues] = useState<ContactValues>(EMPTY_VALUES);
+  const [errors, setErrors] = useState<ContactErrors>({});
+  const [status, setStatus] = useState<Status>("idle");
+
+  const nameRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const subjectRef = useRef<HTMLInputElement>(null);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
+
+  const updateField =
+    (field: ContactField) =>
+    (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      const { value } = event.target;
+      setValues((current) => ({ ...current, [field]: value }));
+      setErrors((current) => {
+        if (!current[field]) return current;
+        const next = { ...current };
+        delete next[field];
+        return next;
+      });
+      if (status === "success" || status === "error") {
+        setStatus("idle");
+      }
+    };
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (status === "sending") return;
+
+    const nextErrors = validateContact(values);
+    setErrors(nextErrors);
+
+    const firstInvalid = FIELD_ORDER.find((field) => nextErrors[field]);
+    if (firstInvalid) {
+      const refs = {
+        name: nameRef,
+        email: emailRef,
+        subject: subjectRef,
+        message: messageRef,
+      } as const;
+      refs[firstInvalid].current?.focus();
+      return;
+    }
+
+    setStatus("sending");
+    try {
+      await sendContactEmail({
+        name: values.name.trim(),
+        email: values.email.trim(),
+        subject: values.subject.trim(),
+        message: values.message.trim(),
+      });
+      setValues(EMPTY_VALUES);
+      setErrors({});
+      setStatus("success");
+    } catch {
+      setStatus("error");
+    }
+  }
+
+  const sending = status === "sending";
+
+  return (
+    <form className="contact-form" onSubmit={handleSubmit} noValidate aria-busy={sending}>
+      {status === "success" && (
+        <p className="contact-form__status contact-form__status--success" role="status">
+          Message sent — thank you. I'll get back to you soon.
+        </p>
+      )}
+      {status === "error" && (
+        <p className="contact-form__status contact-form__status--error" role="alert">
+          Something went wrong while sending your message. Please try again, or email me
+          directly.
+        </p>
+      )}
+
+      <div className="field">
+        <label className="field__label" htmlFor="contact-name">
+          Name
+        </label>
+        <input
+          ref={nameRef}
+          id="contact-name"
+          name="name"
+          type="text"
+          autoComplete="name"
+          maxLength={CONTACT_LIMITS.name}
+          className={errors.name ? "field__input is-invalid" : "field__input"}
+          aria-invalid={errors.name ? true : undefined}
+          aria-describedby={errors.name ? "contact-name-error" : undefined}
+          value={values.name}
+          onChange={updateField("name")}
+        />
+        {errors.name && (
+          <p className="field__error" id="contact-name-error">
+            {errors.name}
+          </p>
+        )}
+      </div>
+
+      <div className="field">
+        <label className="field__label" htmlFor="contact-email">
+          Email
+        </label>
+        <input
+          ref={emailRef}
+          id="contact-email"
+          name="email"
+          type="email"
+          inputMode="email"
+          autoComplete="email"
+          maxLength={CONTACT_LIMITS.email}
+          className={errors.email ? "field__input is-invalid" : "field__input"}
+          aria-invalid={errors.email ? true : undefined}
+          aria-describedby={errors.email ? "contact-email-error" : undefined}
+          value={values.email}
+          onChange={updateField("email")}
+        />
+        {errors.email && (
+          <p className="field__error" id="contact-email-error">
+            {errors.email}
+          </p>
+        )}
+      </div>
+
+      <div className="field">
+        <label className="field__label" htmlFor="contact-subject">
+          Subject
+        </label>
+        <input
+          ref={subjectRef}
+          id="contact-subject"
+          name="subject"
+          type="text"
+          maxLength={CONTACT_LIMITS.subject}
+          className={errors.subject ? "field__input is-invalid" : "field__input"}
+          aria-invalid={errors.subject ? true : undefined}
+          aria-describedby={errors.subject ? "contact-subject-error" : undefined}
+          value={values.subject}
+          onChange={updateField("subject")}
+        />
+        {errors.subject && (
+          <p className="field__error" id="contact-subject-error">
+            {errors.subject}
+          </p>
+        )}
+      </div>
+
+      <div className="field">
+        <label className="field__label" htmlFor="contact-message">
+          Message
+        </label>
+        <textarea
+          ref={messageRef}
+          id="contact-message"
+          name="message"
+          rows={6}
+          maxLength={CONTACT_LIMITS.message}
+          className={errors.message ? "field__input is-invalid" : "field__input"}
+          aria-invalid={errors.message ? true : undefined}
+          aria-describedby={errors.message ? "contact-message-error" : undefined}
+          value={values.message}
+          onChange={updateField("message")}
+        />
+        {errors.message && (
+          <p className="field__error" id="contact-message-error">
+            {errors.message}
+          </p>
+        )}
+      </div>
+
+      <button
+        type="submit"
+        className="btn btn--primary contact-form__submit"
+        disabled={sending}
+      >
+        {sending ? "Sending…" : "Send message"}
+        {!sending && (
+          <span className="btn__arrow" aria-hidden="true">
+            →
+          </span>
+        )}
+      </button>
+    </form>
+  );
+}

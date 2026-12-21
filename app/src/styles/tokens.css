@@ -1,0 +1,41 @@
+:root {
+  color-scheme: dark;
+
+  /* Surface */
+  --bg: #08090b;
+  --bg-elevated: #0e1013;
+  --surface: #12151a;
+  --surface-2: #171b21;
+
+  /* Lines: --line is decorative only (1.74:1). Interactive boundaries
+     must use --line-strong (3.32:1 on bg, 3.05:1 on surface). */
+  --line: #262b32;
+  --line-strong: #5b6470;
+
+  /* Text */
+  --ink: #f2efe9;
+  --ink-soft: #d8d5cf;
+  --muted: #a3a8af;
+  --accent: #ff6a3d;
+  --accent-hover: #ff835d;
+  --accent-ink: #1b0b06;
+  --danger: #ff8b8b;
+  --success: #8fd6a0;
+
+  /* Type */
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, "Courier New", monospace;
+
+  /* Layout */
+  --container: 1240px;
+  --gutter: clamp(20px, 5vw, 48px);
+  --section-y: clamp(56px, 8vw, 104px);
+  --header-h: 64px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --dur: 160ms;
+}
