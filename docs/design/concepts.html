@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio redesign | concept board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --board-bg: #f4f2ee;
+    --board-ink: #17181b;
+    --board-muted: #5f6368;
+    --board-line: #d8d4cc;
+    --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+    --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", "Consolas", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--board-bg);
+    color: var(--board-ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .board { max-width: 1240px; margin: 0 auto; padding: 48px 24px 96px; }
+  .board-head { display: grid; gap: 12px; margin-bottom: 40px; }
+  .board-kicker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--board-muted);
+  }
+  .board-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 400;
+    line-height: .95;
+    margin: 0;
+    letter-spacing: -.02em;
+  }
+  .board-sub { max-width: 68ch; margin: 0; color: var(--board-muted); font-size: 15px; }
+
+  .concept { margin-top: 56px; }
+  .concept-label {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--board-line);
+    margin-bottom: 18px;
+  }
+  .concept-label b { font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+  .concept-label span { color: var(--board-muted); font-size: 13px; }
+
+  /* ── shared mini-layout scaffolding ─────────────────────────────── */
+  .demo { border-radius: 2px; overflow: hidden; box-shadow: 0 1px 0 rgba(0,0,0,.08), 0 18px 40px -24px rgba(0,0,0,.4); }
+  .demo-inner { padding: 0; }
+  .d-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 28px; }
+  .d-brand { display: flex; align-items: center; gap: 9px; white-space: nowrap; }
+  .d-mark { width: 9px; height: 9px; display: inline-block; }
+  .d-links { display: flex; align-items: center; gap: 22px; white-space: nowrap; }
+  .d-hero { display: grid; grid-template-columns: 1.45fr .9fr; gap: 48px; padding: 52px 28px 44px; align-items: start; }
+  .d-eyebrow { display: flex; align-items: center; gap: 9px; margin-bottom: 18px; }
+  .d-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+  .d-h1 { margin: 0; line-height: .9; letter-spacing: -.02em; }
+  .d-lede { max-width: 46ch; margin: 20px 0 0; }
+  .d-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .d-btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; font-size: 13px; border-radius: 2px; }
+  .d-dossier { display: grid; gap: 0; }
+  .d-row { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; }
+  .d-sec { padding: 34px 28px 6px; }
+  .d-sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 18px; }
+  .d-idx { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; }
+  .d-sec-title { margin: 0; font-weight: 400; }
+  .d-rule { flex: 1; height: 1px; }
+  .d-exp { display: grid; }
+  .d-exp-row { display: grid; grid-template-columns: 150px 1fr auto; gap: 18px; align-items: baseline; padding: 14px 0; }
+  .d-exp-role { margin: 0; font-size: 16px; font-weight: 500; }
+  .d-exp-co { margin: 3px 0 0; font-size: 13px; }
+  .d-exp-date { font-family: var(--font-mono); font-size: 11px; white-space: nowrap; }
+  .d-proj { padding: 18px; display: grid; gap: 12px; }
+  .d-proj-top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .d-proj-title { margin: 0; font-weight: 400; }
+  .d-proj-meta { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; }
+  .d-proj-copy { margin: 0; font-size: 13.5px; max-width: 62ch; }
+  .d-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .d-tag { font-family: var(--font-mono); font-size: 10.5px; padding: 3px 8px; border-radius: 2px; }
+  .d-foot { display: flex; justify-content: space-between; gap: 16px; padding: 16px 28px; font-size: 11px; font-family: var(--font-mono); }
+
+  /* ── A. Editorial ledger ────────────────────────────────────────── */
+  .cA { --bg:#08090b; --panel:#0e1013; --card:#12151a; --line:#262b32; --line-2:#343a43;
+        --ink:#f2efe9; --muted:#a3a8af; --accent:#ff6a3d; --accent-ink:#1b0b06;
+        --font-display: var(--font-serif); }
+  .cA .demo { background: var(--bg); color: var(--ink); }
+  .cA .demo-inner { background:
+      radial-gradient(900px 380px at 78% -10%, rgba(255,106,61,.10), transparent 70%),
+      var(--bg); }
+  .cA .d-nav { border-bottom: 1px solid var(--line); }
+  .cA .d-mark { background: var(--accent); }
+  .cA .d-brand { font-family: var(--font-serif); font-size: 19px; }
+  .cA .d-links { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .cA .d-links .on { color: var(--accent); }
+  .cA .d-eyebrow { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .cA .d-dot { background: var(--accent); }
+  .cA .d-h1 { font-family: var(--font-display); font-size: 76px; }
+  .cA .d-h1 em { font-style: italic; color: var(--accent); }
+  .cA .d-lede { color: var(--muted); font-size: 16px; line-height: 1.6; }
+  .cA .d-btn-primary { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  .cA .d-btn-ghost { border: 1px solid var(--line-2); color: var(--ink); }
+  .cA .d-dossier { border-top: 1px solid var(--line); }
+  .cA .d-row { border-bottom: 1px solid var(--line); font-size: 12.5px; }
+  .cA .d-row dt { font-family: var(--font-mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .cA .d-row dd { margin: 0; text-align: right; }
+  .cA .d-sec { border-top: 1px solid var(--line); }
+  .cA .d-idx { color: var(--accent); }
+  .cA .d-sec-title { font-family: var(--font-display); font-size: 30px; }
+  .cA .d-rule { background: var(--line); }
+  .cA .d-exp-row { border-bottom: 1px solid var(--line); }
+  .cA .d-exp-role { font-family: var(--font-display); font-size: 20px; font-weight: 400; }
+  .cA .d-exp-co { color: var(--muted); }
+  .cA .d-exp-date { color: var(--muted); }
+  .cA .d-proj { background: var(--card); border: 1px solid var(--line); border-radius: 2px; }
+  .cA .d-proj-title { font-family: var(--font-display); font-size: 24px; }
+  .cA .d-proj-meta { color: var(--accent); text-transform: uppercase; }
+  .cA .d-proj-copy { color: var(--muted); }
+  .cA .d-tag { border: 1px solid var(--line-2); color: var(--muted); }
+  .cA .d-foot { border-top: 1px solid var(--line); color: var(--muted); }
+
+  /* ── B. Terminal grid ───────────────────────────────────────────── */
+  .cB { --bg:#07090a; --panel:#0b100f; --card:#0d1312; --line:#1d2a26; --line-2:#2c403a;
+        --ink:#e8f0ea; --muted:#8fa39a; --accent:#c6f24e; --accent-2:#4adec0; }
+  .cB .demo { background: var(--bg); color: var(--ink); }
+  .cB .demo-inner { background-image:
+      linear-gradient(rgba(198,242,78,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(198,242,78,.035) 1px, transparent 1px);
+      background-size: 44px 44px; background-position: -1px -1px; }
+  .cB .d-nav { border-bottom: 1px solid var(--line); background: rgba(7,9,10,.7); }
+  .cB .d-mark { background: var(--accent); }
+  .cB .d-brand { font-family: var(--font-mono); font-size: 13px; letter-spacing: .04em; }
+  .cB .d-brand span { color: var(--accent); }
+  .cB .d-links { font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .cB .d-links .on { color: var(--accent); }
+  .cB .d-eyebrow { font-family: var(--font-mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+  .cB .d-dot { background: var(--accent-2); }
+  .cB .d-h1 { font-family: var(--font-mono); font-size: 50px; letter-spacing: -.045em; }
+  .cB .d-h1 span { color: var(--accent); }
+  .cB .d-lede { color: var(--muted); font-size: 14px; line-height: 1.65; }
+  .cB .d-btn-primary { background: var(--accent); color: #0a0f0b; font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; border-radius: 0; }
+  .cB .d-btn-ghost { border: 1px solid var(--line-2); color: var(--ink); font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; border-radius: 0; }
+  .cB .d-dossier { border: 1px solid var(--line); background: rgba(13,19,18,.85); padding: 4px 14px; }
+  .cB .d-row { border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 11px; }
+  .cB .d-row:last-child { border-bottom: 0; }
+  .cB .d-row dt { color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
+  .cB .d-row dd { margin: 0; text-align: right; color: var(--ink); }
+  .cB .d-sec { border-top: 1px solid var(--line); }
+  .cB .d-idx { color: var(--accent); }
+  .cB .d-sec-title { font-family: var(--font-mono); font-size: 19px; letter-spacing: -.02em; text-transform: lowercase; }
+  .cB .d-rule { background: var(--line); }
+  .cB .d-exp-row { border-bottom: 1px solid var(--line); }
+  .cB .d-exp-role { font-family: var(--font-mono); font-size: 14px; }
+  .cB .d-exp-co { color: var(--muted); font-size: 12px; }
+  .cB .d-exp-date { color: var(--accent-2); }
+  .cB .d-proj { background: var(--card); border: 1px solid var(--line-2); border-radius: 0; position: relative; }
+  .cB .d-proj::before, .cB .d-proj::after { content:""; position:absolute; width:8px; height:8px; border:1px solid var(--accent); }
+  .cB .d-proj::before { top:-1px; left:-1px; border-right:0; border-bottom:0; }
+  .cB .d-proj::after { bottom:-1px; right:-1px; border-left:0; border-top:0; }
+  .cB .d-proj-title { font-family: var(--font-mono); font-size: 16px; }
+  .cB .d-proj-meta { color: var(--accent); text-transform: uppercase; }
+  .cB .d-proj-copy { color: var(--muted); }
+  .cB .d-tag { border: 1px solid var(--line-2); color: var(--muted); border-radius: 0; }
+  .cB .d-foot { border-top: 1px solid var(--line); color: var(--muted); }
+
+  /* ── C. Paper index ─────────────────────────────────────────────── */
+  .cC { --bg:#f6f3ec; --panel:#fbf9f4; --card:#fbf9f4; --line:#ddd6c8; --line-2:#c9c0ae;
+        --ink:#14161a; --muted:#5d6169; --accent:#1f3bff; --accent-ink:#ffffff; }
+  .cC .demo { background: var(--bg); color: var(--ink); }
+  .cC .d-nav { border-bottom: 1px solid var(--line); }
+  .cC .d-mark { background: var(--accent); border-radius: 50%; }
+  .cC .d-brand { font-family: var(--font-serif); font-size: 19px; }
+  .cC .d-links { font-size: 12px; color: var(--muted); }
+  .cC .d-links .on { color: var(--accent); font-weight: 500; }
+  .cC .d-eyebrow { font-family: var(--font-mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .cC .d-dot { background: var(--accent); }
+  .cC .d-h1 { font-family: var(--font-serif); font-size: 82px; }
+  .cC .d-h1 em { font-style: italic; color: var(--accent); }
+  .cC .d-lede { color: var(--muted); font-size: 16px; line-height: 1.6; }
+  .cC .d-btn-primary { background: var(--accent); color: var(--accent-ink); font-weight: 500; border-radius: 999px; padding: 11px 20px; }
+  .cC .d-btn-ghost { border: 1px solid var(--line-2); color: var(--ink); border-radius: 999px; padding: 11px 20px; }
+  .cC .d-dossier { border-top: 1px solid var(--ink); }
+  .cC .d-row { border-bottom: 1px solid var(--line); font-size: 12.5px; }
+  .cC .d-row dt { color: var(--muted); }
+  .cC .d-row dd { margin: 0; text-align: right; font-weight: 500; }
+  .cC .d-sec { border-top: 1px solid var(--ink); }
+  .cC .d-idx { color: var(--accent); }
+  .cC .d-sec-title { font-family: var(--font-serif); font-size: 32px; }
+  .cC .d-rule { background: var(--line); }
+  .cC .d-exp-row { border-bottom: 1px solid var(--line); }
+  .cC .d-exp-role { font-family: var(--font-serif); font-size: 21px; font-weight: 400; }
+  .cC .d-exp-co { color: var(--muted); }
+  .cC .d-exp-date { color: var(--muted); }
+  .cC .d-proj { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+  .cC .d-proj-title { font-family: var(--font-serif); font-size: 25px; }
+  .cC .d-proj-meta { color: var(--accent); text-transform: uppercase; }
+  .cC .d-proj-copy { color: var(--muted); }
+  .cC .d-tag { background: #eee9df; color: #3d4148; border-radius: 999px; }
+  .cC .d-foot { border-top: 1px solid var(--line); color: var(--muted); }
+
+  /* ── Current site baseline ──────────────────────────────────────── */
+  .cNow { --bg:#0d1117; --panel:#161b22; --line:#30363d; --ink:#e6edf3; --muted:#8b949e; --accent:#58a6ff; }
+  .cNow .demo { background: var(--bg); color: var(--ink); font-family: "Segoe UI", system-ui, sans-serif; }
+  .cNow .d-nav { background: var(--panel); border-bottom: 1px solid var(--line); }
+  .cNow .d-mark { display: none; }
+  .cNow .d-brand { font-family: "Space Mono", monospace; font-size: 15px; color: var(--accent); }
+  .cNow .d-links { font-size: 12px; color: var(--muted); }
+  .cNow .d-links .on { color: var(--accent); font-weight: 500; }
+  .cNow .d-hero { text-align: center; grid-template-columns: 1fr; padding: 40px 28px; }
+  .cNow .d-eyebrow { justify-content: center; font-family: "Space Mono", monospace; font-size: 11px; color: var(--muted); text-transform: none; letter-spacing: 0; }
+  .cNow .d-dot { background: var(--accent); }
+  .cNow .d-h1 { font-family: "Space Mono", monospace; font-size: 54px; line-height: 1.05;
+    background: linear-gradient(135deg,#58a6ff,#a78bfa); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .cNow .d-lede { margin-left: auto; margin-right: auto; color: var(--muted); font-size: 14px; }
+  .cNow .d-ctas { justify-content: center; }
+  .cNow .d-btn-primary { border: 1px solid var(--accent); color: var(--accent); border-radius: 6px; }
+  .cNow .d-btn-ghost { border: 1px solid var(--line); color: var(--ink); border-radius: 6px; }
+  .cNow .d-dossier { display: none; }
+  .cNow .d-sec { border: 1px solid var(--line); border-radius: 8px; margin: 18px 28px; background: var(--panel); padding: 22px; }
+  .cNow .d-idx { display: none; }
+  .cNow .d-sec-title { font-family: "Space Mono", monospace; font-size: 22px; color: var(--accent); }
+  .cNow .d-rule { display: none; }
+  .cNow .d-exp-row { border-bottom: 1px solid var(--line); }
+  .cNow .d-exp-role { font-family: "Space Mono", monospace; font-size: 13px; color: var(--accent); }
+  .cNow .d-exp-co { color: var(--muted); }
+  .cNow .d-exp-date { color: var(--muted); }
+  .cNow .d-proj { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+  .cNow .d-proj-title { font-family: "Space Mono", monospace; font-size: 16px; }
+  .cNow .d-proj-meta { color: var(--muted); }
+  .cNow .d-proj-copy { color: rgba(230,237,243,.8); }
+  .cNow .d-tag { border: 1px solid var(--line); color: var(--muted); border-radius: 999px; }
+  .cNow .d-foot { border-top: 1px solid var(--line); color: var(--muted); }
+
+  /* ── palette audit table ────────────────────────────────────────── */
+  .audit { margin-top: 64px; }
+  .audit h2 { font-family: var(--font-serif); font-weight: 400; font-size: 34px; margin: 0 0 6px; }
+  .audit p { margin: 0 0 22px; color: var(--board-muted); max-width: 70ch; }
+  .swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .swatch { border: 1px solid var(--board-line); background: #fff; }
+  .swatch-strip { display: flex; height: 54px; }
+  .swatch-strip span { flex: 1; }
+  .swatch-body { padding: 14px 16px; }
+  .swatch-body h3 { margin: 0 0 8px; font-size: 14px; }
+  .swatch-body table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 10.5px; }
+  .swatch-body td { padding: 4px 0; border-top: 1px solid #eee9df; }
+  .swatch-body td:last-child { text-align: right; }
+  .pass { color: #1a7f37; font-weight: 500; }
+  .fail { color: #b3261e; font-weight: 500; }
+
+  @media (max-width: 860px) {
+    .board { padding: 28px 14px 64px; }
+    .d-hero { grid-template-columns: 1fr; gap: 30px; padding: 38px 18px 32px; }
+    .d-nav { padding: 12px 18px; }
+    .d-links { gap: 14px; font-size: 10px; }
+    .d-h1 { font-size: 52px !important; }
+    .d-sec { padding: 26px 18px 4px; }
+    .d-exp-row { grid-template-columns: 1fr; gap: 4px; }
+    .d-exp-date { order: -1; }
+    .d-foot { padding: 14px 18px; flex-wrap: wrap; }
+    .swatches { grid-template-columns: 1fr; }
+    .cA .d-h1 { font-size: 56px; }
+    .cC .d-h1 { font-size: 58px; }
+  }
+</style>
+</head>
+<body>
+<main class="board">
+  <header class="board-head">
+    <div class="board-kicker">Caelan Ross · Portfolio redesign · concept board v1</div>
+    <h1 class="board-title">Four directions, one content set.</h1>
+    <p class="board-sub">Each panel renders the same hero, experience row, project card and skill tags so the comparison is about design quality, not content. The current site is included as the baseline to beat.</p>
+  </header>
+
+  <!-- BASELINE -->
+  <section class="concept cNow">
+    <div class="concept-label"><b>00: Baseline</b><span>Current site · GitHub-dark, blue→violet gradient, rounded cards</span></div>
+    <div class="demo"><div class="demo-inner">
+      <div class="d-nav">
+        <div class="d-brand">Caelan Ross</div>
+        <div class="d-links"><span class="on">Home</span><span>Skills</span><span>Projects</span><span>Contact</span><span>Resume</span></div>
+      </div>
+      <div class="d-hero">
+        <div>
+          <div class="d-eyebrow"><span class="d-dot"></span>Greenfield Full Stack Developer @ Boeing</div>
+          <h2 class="d-h1">Caelan Ross</h2>
+          <p class="d-lede">Greenfield application development, legacy modernization, backend services and self-hosted infrastructure.</p>
+          <div class="d-ctas"><span class="d-btn d-btn-primary">View all projects</span><span class="d-btn d-btn-ghost">Resume</span></div>
+        </div>
+      </div>
+      <div class="d-sec">
+        <div class="d-sec-head"><h3 class="d-sec-title">Experience</h3></div>
+        <div class="d-exp">
+          <div class="d-exp-row"><div><p class="d-exp-role">Greenfield Full Stack Developer</p><p class="d-exp-co">Boeing</p></div><div></div><div class="d-exp-date">January 2027 – Present</div></div>
+          <div class="d-exp-row"><div><p class="d-exp-role">Full Stack Developer</p><p class="d-exp-co">First Canadian Insurance Group</p></div><div></div><div class="d-exp-date">February 2024 – December 2026</div></div>
+          <div class="d-exp-row"><div><p class="d-exp-role">Junior Full Stack Developer</p><p class="d-exp-co">CreativeMITE</p></div><div></div><div class="d-exp-date">March 2021 – November 2023</div></div>
+        </div>
+      </div>
+      <div class="d-sec">
+        <div class="d-sec-head"><h3 class="d-sec-title">Featured Project</h3></div>
+        <div class="d-proj">
+          <div class="d-proj-top"><h4 class="d-proj-title">Pre-Authorized Credit Modernization</h4><span class="d-proj-meta">Internal</span></div>
+          <p class="d-proj-copy">Expanded a legacy pre-authorized credit system from 10 to 20 columns while maintaining full backward compatibility. Added a modern UI layer and secure cross-origin API access for the legacy frontend.</p>
+          <div class="d-tags"><span class="d-tag">JavaScript</span><span class="d-tag">HTMX</span><span class="d-tag">SQL</span><span class="d-tag">REST API</span></div>
+        </div>
+      </div>
+      <div class="d-foot"><span>© 2026 Caelan Ross</span><span>View Repo</span></div>
+    </div></div>
+  </section>
+
+  <!-- CONCEPT A -->
+  <section class="concept cA">
+    <div class="concept-label"><b>A: Editorial ledger</b><span>Graphite + ember · serif display, mono metadata, hairline structure, no card shadows</span></div>
+    <div class="demo"><div class="demo-inner">
+      <div class="d-nav">
+        <div class="d-brand"><span class="d-mark"></span>Caelan Ross</div>
+        <div class="d-links"><span class="on">Index</span><span>Work</span><span>Experience</span><span>Skills</span><span>Contact</span></div>
+      </div>
+      <div class="d-hero">
+        <div>
+          <div class="d-eyebrow"><span class="d-dot"></span>Greenfield Full Stack Developer · Richmond, BC</div>
+          <h2 class="d-h1">Caelan<br><em>Ross</em></h2>
+          <p class="d-lede">I build reliable software: greenfield products, modernized legacy systems, and the infrastructure they run on.</p>
+          <div class="d-ctas"><span class="d-btn d-btn-primary">Selected work →</span><span class="d-btn d-btn-ghost">Download résumé</span></div>
+        </div>
+        <dl class="d-dossier">
+          <div class="d-row"><dt>Currently</dt><dd>Boeing</dd></div>
+          <div class="d-row"><dt>Role</dt><dd>Greenfield Full Stack Developer</dd></div>
+          <div class="d-row"><dt>Experience</dt><dd>5+ years</dd></div>
+          <div class="d-row"><dt>Education</dt><dd>UAlberta · FSWD Diploma</dd></div>
+          <div class="d-row"><dt>Based in</dt><dd>Richmond, BC</dd></div>
+        </dl>
+      </div>
+      <div class="d-sec">
+        <div class="d-sec-head"><span class="d-idx">01</span><h3 class="d-sec-title">Experience</h3><span class="d-rule"></span></div>
+        <div class="d-exp">
+          <div class="d-exp-row"><div class="d-exp-date">2027 – Now</div><div><p class="d-exp-role">Greenfield Full Stack Developer</p><p class="d-exp-co">Boeing</p></div><div></div></div>
+          <div class="d-exp-row"><div class="d-exp-date">2024 – 2026</div><div><p class="d-exp-role">Full Stack Developer</p><p class="d-exp-co">First Canadian Insurance Group</p></div><div></div></div>
+          <div class="d-exp-row"><div class="d-exp-date">2021 – 2023</div><div><p class="d-exp-role">Junior Full Stack Developer</p><p class="d-exp-co">CreativeMITE</p></div><div></div></div>
+        </div>
+      </div>
+      <div class="d-sec">
+        <div class="d-sec-head"><span class="d-idx">02</span><h3 class="d-sec-title">Selected work</h3><span class="d-rule"></span></div>
+        <div class="d-proj">
+          <div class="d-proj-top"><h4 class="d-proj-title">Pre-Authorized Credit Modernization</h4><span class="d-proj-meta">Internal · 2026</span></div>
+          <p class="d-proj-copy">Expanded a legacy pre-authorized credit system from 10 to 20 columns while maintaining full backward compatibility. Added a modern UI layer and secure cross-origin API access for the legacy frontend.</p>
+          <div class="d-tags"><span class="d-tag">JavaScript</span><span class="d-tag">HTMX</span><span class="d-tag">SQL</span><span class="d-tag">REST API</span></div>
+        </div>
+      </div>
+      <div class="d-foot"><span>© 2026 Caelan Ross · Richmond, BC</span><span>GitHub ↗</span></div>
+    </div></div>
+  </section>
+
+  <!-- CONCEPT B -->
+  <section class="concept cB">
+    <div class="concept-label"><b>B: Terminal grid</b><span>Near-black + acid lime · mono throughout, grid texture, square corners, dense technical</span></div>
+    <div class="demo"><div class="demo-inner">
+      <div class="d-nav">
+        <div class="d-brand"><span class="d-mark"></span>caelan<span>.ross</span></div>
+        <div class="d-links"><span class="on">~/home</span><span>~/work</span><span>~/skills</span><span>~/contact</span></div>
+      </div>
+      <div class="d-hero">
+        <div>
+          <div class="d-eyebrow"><span class="d-dot"></span>status: employed · richmond.bc</div>
+          <h2 class="d-h1">Caelan<span>_</span>Ross</h2>
+          <p class="d-lede">Greenfield full-stack developer at Boeing. Ships typed frontends, resilient APIs, and the Linux infrastructure underneath.</p>
+          <div class="d-ctas"><span class="d-btn d-btn-primary">view work</span><span class="d-btn d-btn-ghost">resume.pdf</span></div>
+        </div>
+        <dl class="d-dossier">
+          <div class="d-row"><dt>role</dt><dd>full-stack dev</dd></div>
+          <div class="d-row"><dt>company</dt><dd>boeing</dd></div>
+          <div class="d-row"><dt>years</dt><dd>5+</dd></div>
+          <div class="d-row"><dt>stack</dt><dd>ts · react · c# · sql</dd></div>
+          <div class="d-row"><dt>infra</dt><dd>proxmox · zfs</dd></div>
+        </dl>
+      </div>
+      <div class="d-sec">
+        <div class="d-sec-head"><span class="d-idx">[01]</span><h3 class="d-sec-title">experience</h3><span class="d-rule"></span></div>
+        <div class="d-exp">
+          <div class="d-exp-row"><div class="d-exp-date">2027-now</div><div><p class="d-exp-role">Greenfield Full Stack Developer</p><p class="d-exp-co">Boeing</p></div><div></div></div>
+          <div class="d-exp-row"><div class="d-exp-date">2024-2026</div><div><p class="d-exp-role">Full Stack Developer</p><p class="d-exp-co">First Canadian Insurance Group</p></div><div></div></div>
+          <div class="d-exp-row"><div class="d-exp-date">2021-2023</div><div><p class="d-exp-role">Junior Full Stack Developer</p><p class="d-exp-co">CreativeMITE</p></div><div></div></div>
+        </div>
+      </div>
+      <div class="d-sec">
+        <div class="d-sec-head"><span class="d-idx">[02]</span><h3 class="d-sec-title">selected_work</h3><span class="d-rule"></span></div>
+        <div class="d-proj">
+          <div class="d-proj-top"><h4 class="d-proj-title">pre-authorized_credit_modernization</h4><span class="d-proj-meta">internal · 2026</span></div>
+          <p class="d-proj-copy">Expanded a legacy pre-authorized credit system from 10 to 20 columns while maintaining full backward compatibility. Added a modern UI layer and secure cross-origin API access.</p>
+          <div class="d-tags"><span class="d-tag">javascript</span><span class="d-tag">htmx</span><span class="d-tag">sql</span><span class="d-tag">rest_api</span></div>
+        </div>
+      </div>
+      <div class="d-foot"><span>© 2026 caelan.ross</span><span>github://Caelan-Ross</span></div>
+    </div></div>
+  </section>
+
+  <!-- CONCEPT C -->
+  <section class="concept cC">
+    <div class="concept-label"><b>C: Paper index</b><span>Porcelain + cobalt · light editorial, print-like rules, generous whitespace, serif display</span></div>
+    <div class="demo"><div class="demo-inner">
+      <div class="d-nav">
+        <div class="d-brand"><span class="d-mark"></span>Caelan Ross</div>
+        <div class="d-links"><span class="on">Index</span><span>Work</span><span>Skills</span><span>Contact</span><span>Résumé</span></div>
+      </div>
+      <div class="d-hero">
+        <div>
+          <div class="d-eyebrow"><span class="d-dot"></span>Greenfield Full Stack Developer · Richmond, BC</div>
+          <h2 class="d-h1">Caelan <em>Ross</em></h2>
+          <p class="d-lede">I build reliable software: greenfield products, modernized legacy systems, and the infrastructure they run on.</p>
+          <div class="d-ctas"><span class="d-btn d-btn-primary">View selected work</span><span class="d-btn d-btn-ghost">Résumé</span></div>
+        </div>
+        <dl class="d-dossier">
+          <div class="d-row"><dt>Currently</dt><dd>Boeing</dd></div>
+          <div class="d-row"><dt>Role</dt><dd>Full Stack Developer</dd></div>
+          <div class="d-row"><dt>Experience</dt><dd>5+ years</dd></div>
+          <div class="d-row"><dt>Education</dt><dd>UAlberta</dd></div>
+          <div class="d-row"><dt>Based in</dt><dd>Richmond, BC</dd></div>
+        </dl>
+      </div>
+      <div class="d-sec">
+        <div class="d-sec-head"><span class="d-idx">01</span><h3 class="d-sec-title">Experience</h3><span class="d-rule"></span></div>
+        <div class="d-exp">
+          <div class="d-exp-row"><div class="d-exp-date">2027 – Now</div><div><p class="d-exp-role">Greenfield Full Stack Developer</p><p class="d-exp-co">Boeing</p></div><div></div></div>
+          <div class="d-exp-row"><div class="d-exp-date">2024 – 2026</div><div><p class="d-exp-role">Full Stack Developer</p><p class="d-exp-co">First Canadian Insurance Group</p></div><div></div></div>
+          <div class="d-exp-row"><div class="d-exp-date">2021 – 2023</div><div><p class="d-exp-role">Junior Full Stack Developer</p><p class="d-exp-co">CreativeMITE</p></div><div></div></div>
+        </div>
+      </div>
+      <div class="d-sec">
+        <div class="d-sec-head"><span class="d-idx">02</span><h3 class="d-sec-title">Selected work</h3><span class="d-rule"></span></div>
+        <div class="d-proj">
+          <div class="d-proj-top"><h4 class="d-proj-title">Pre-Authorized Credit Modernization</h4><span class="d-proj-meta">Internal · 2026</span></div>
+          <p class="d-proj-copy">Expanded a legacy pre-authorized credit system from 10 to 20 columns while maintaining full backward compatibility. Added a modern UI layer and secure cross-origin API access for the legacy frontend.</p>
+          <div class="d-tags"><span class="d-tag">JavaScript</span><span class="d-tag">HTMX</span><span class="d-tag">SQL</span><span class="d-tag">REST API</span></div>
+        </div>
+      </div>
+      <div class="d-foot"><span>© 2026 Caelan Ross</span><span>github.com/Caelan-Ross</span></div>
+    </div></div>
+  </section>
+
+  <!-- AUDIT -->
+  <section class="audit">
+    <h2>Palette audit</h2>
+    <p>Contrast ratios calculated live in the browser with the WCAG relative-luminance formula. Targets: 4.5:1 for body text, 3:1 for large text and UI boundaries, 3:1 for focus indicators.</p>
+    <div class="swatches" id="swatches"></div>
+  </section>
+</main>
+
+<script>
+  const palettes = [
+    { name: "A: Editorial ledger", colors: { bg: "#08090b", panel: "#12151a", line: "#343a43", ink: "#f2efe9", muted: "#a3a8af", accent: "#ff6a3d" }, pairs: [["ink", "bg", 4.5], ["muted", "bg", 4.5], ["accent", "bg", 4.5], ["line", "bg", 3], ["accent", "panel", 4.5]] },
+    { name: "B: Terminal grid", colors: { bg: "#07090a", panel: "#0d1312", line: "#2c403a", ink: "#e8f0ea", muted: "#8fa39a", accent: "#c6f24e" }, pairs: [["ink", "bg", 4.5], ["muted", "bg", 4.5], ["accent", "bg", 4.5], ["line", "bg", 3], ["accent", "panel", 4.5]] },
+    { name: "C: Paper index", colors: { bg: "#f6f3ec", panel: "#fbf9f4", line: "#c9c0ae", ink: "#14161a", muted: "#5d6169", accent: "#1f3bff" }, pairs: [["ink", "bg", 4.5], ["muted", "bg", 4.5], ["accent", "bg", 4.5], ["line", "bg", 3], ["accent", "panel", 4.5]] }
+  ];
+  const hexToRgb = (hex) => {
+    const h = hex.replace("#", "");
+    return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+  };
+  const lum = (hex) => {
+    const [r, g, b] = hexToRgb(hex).map((c) => (c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const ratio = (a, b) => {
+    const [l1, l2] = [lum(a), lum(b)].sort((x, y) => y - x);
+    return (l1 + 0.05) / (l2 + 0.05);
+  };
+  const host = document.getElementById("swatches");
+  palettes.forEach((p) => {
+    const card = document.createElement("div");
+    card.className = "swatch";
+    const strip = Object.values(p.colors).map((c) => `<span style="background:${c}"></span>`).join("");
+    const rows = p.pairs.map(([fg, bg, target]) => {
+      const r = ratio(p.colors[fg], p.colors[bg]);
+      return `<tr><td>${fg} / ${bg}</td><td class="${r >= target ? "pass" : "fail"}">${r.toFixed(2)}:1 ${r >= target ? "PASS" : "FAIL"}</td></tr>`;
+    }).join("");
+    card.innerHTML = `<div class="swatch-strip">${strip}</div><div class="swatch-body"><h3>${p.name}</h3><table>${rows}</table></div>`;
+    host.appendChild(card);
+  });
+</script>
+</body>
+</html>
